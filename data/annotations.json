@@ -1,0 +1,1828 @@
+[
+  {
+    "id": "48553775-821e-4a70-a38d-0d5a85189184",
+    "documentId": "7528eb9b-f22f-42f5-9644-f8611c516e18",
+    "pageNumber": 1,
+    "selectedText": "is three pages long. Thre",
+    "rects": [
+      {
+        "x": 18.599852684083363,
+        "y": 18.22203947368421,
+        "width": 30.495588006375595,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T13:57:31.570Z"
+  },
+  {
+    "id": "7aed1841-f8af-49d6-a224-109a52c722b1",
+    "documentId": "1db9fea5-55a9-4104-b51e-ed2ffe1f6a5e",
+    "pageNumber": 1,
+    "selectedText": "t amet, consectetur adipiscing elit. Integer ne",
+    "rects": [
+      {
+        "x": 51.86107334064203,
+        "y": 32.06167763157895,
+        "width": 41.27109122211342,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T13:58:40.451Z"
+  },
+  {
+    "id": "c8baae06-94b7-4a89-bbcf-ce14e7d46389",
+    "documentId": "1db9fea5-55a9-4104-b51e-ed2ffe1f6a5e",
+    "pageNumber": 1,
+    "selectedText": "DF is three pages long. Three long pages. Or three",
+    "rects": [
+      {
+        "x": 14.001148857927454,
+        "y": 18.22203947368421,
+        "width": 62.500091469580205,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T14:01:18.786Z"
+  },
+  {
+    "id": "960ededd-6cb2-43f3-81d3-dc57b551c246",
+    "documentId": "fb9c15b3-a44e-4127-b70e-689012c84b22",
+    "pageNumber": 1,
+    "selectedText": "saying “three long minu",
+    "rects": [
+      {
+        "x": 48.47417930166468,
+        "y": 20.651315789473685,
+        "width": 29.046206773139488,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T14:09:36.108Z"
+  },
+  {
+    "id": "f56c474e-de67-45e7-abea-fa68cfd8cac2",
+    "documentId": "f51719af-92c7-4b5f-998c-7923463d4eec",
+    "pageNumber": 1,
+    "selectedText": "me duration, and one",
+    "rects": [
+      {
+        "x": 37.763798269329016,
+        "y": 23.07154605263158,
+        "width": 26.462107978010053,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T14:10:28.431Z"
+  },
+  {
+    "id": "10445561-dd89-4ba4-8a34-37250a145e60",
+    "documentId": "f51719af-92c7-4b5f-998c-7923463d4eec",
+    "pageNumber": 1,
+    "selectedText": "Curabitur sodales ligula in libe",
+    "rects": [
+      {
+        "x": 43.51187142104479,
+        "y": 39.3421052631579,
+        "width": 27.430504739122103,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T14:10:44.182Z"
+  },
+  {
+    "id": "6529ab05-f704-479c-aa6c-760916ba98cc",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 1,
+    "selectedText": "saying “three long mi",
+    "rects": [
+      {
+        "x": 47.70526106416042,
+        "y": 20.651315789473685,
+        "width": 26.67933160017882,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T14:14:43.635Z"
+  },
+  {
+    "id": "074ba44d-041c-45e9-ac4b-5d085e572809",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 1,
+    "selectedText": "sent mauris. Fusce nec tellus se",
+    "rects": [
+      {
+        "x": 37.7641475168171,
+        "y": 35.70148026315789,
+        "width": 29.032843899012263,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "TEST USER 2",
+    "createdAt": "2026-04-07T14:16:00.553Z"
+  },
+  {
+    "id": "f0206bde-b4b1-4d99-8f30-2a747b362589",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 1,
+    "selectedText": "as mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor.\nMorbi lectus risus, iaculis vel, suscipit quis,",
+    "rects": [
+      {
+        "x": 0,
+        "y": 23.36842105263158,
+        "width": 0,
+        "height": 2.0526315789473686
+      },
+      {
+        "x": 21.421996904004175,
+        "y": 44.791940789473685,
+        "width": 72.77078654525715,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 46.61184210526316,
+        "width": 40.147715888166296,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "TestUser",
+    "createdAt": "2026-04-07T14:20:48.888Z"
+  },
+  {
+    "id": "106bf075-d97c-4479-b287-65ad79b91b13",
+    "documentId": "864b11df-a352-4855-9f0b-ee2eed5ff3ef",
+    "pageNumber": 1,
+    "selectedText": "massa, scelerisque sit amet ligula eu, c",
+    "rects": [
+      {
+        "x": 25.86078804080226,
+        "y": 24.64882425742574,
+        "width": 36.27188118899904,
+        "height": 1.4356435643564358
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-07T18:49:30.097Z"
+  },
+  {
+    "id": "f7216147-9a32-4597-8cd2-2fcefd0ed335",
+    "documentId": "e01e169a-a797-408e-8c71-87282a18a90e",
+    "pageNumber": 1,
+    "selectedText": "is three pages long. Three long pages. Or three short pages if\nyou’re optimistic. Is it the same as saying “three lo",
+    "rects": [
+      {
+        "x": 0,
+        "y": 4.842105263157895,
+        "width": 0,
+        "height": 2.0526315789473686
+      },
+      {
+        "x": 17.80640604710384,
+        "y": 18.22203947368421,
+        "width": 76.32999472137368,
+        "height": 2.3157894736842106
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 20.651315789473685,
+        "width": 61.60648356341537,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-07T18:53:52.028Z"
+  },
+  {
+    "id": "a8a4901b-5037-4210-8b51-6bea725f6939",
+    "documentId": "ff3d507a-19b8-4adf-8fa8-8789472c5822",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet,",
+    "rects": [
+      {
+        "x": 5.915178571428571,
+        "y": 15.949876237623762,
+        "width": 41.59197553533132,
+        "height": 2.4257425742574257
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-08T08:58:24.716Z"
+  },
+  {
+    "id": "ffdfacab-128d-4bc8-9d16-77128d0fab80",
+    "documentId": "077593b1-eb9e-4c6f-b181-9365a2045d04",
+    "pageNumber": 1,
+    "selectedText": "ipsum dolor sit amet, consectetur adipis",
+    "rects": [
+      {
+        "x": 10.878017196895948,
+        "y": 33.05705094537815,
+        "width": 33.19391918483217,
+        "height": 2.941176470588235
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-08T09:20:06.073Z"
+  },
+  {
+    "id": "5fbc2ad9-38ea-4066-834b-6ba73a86728a",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 1,
+    "selectedText": "other? If these pages are",
+    "rects": [
+      {
+        "x": 17.09891171156548,
+        "y": 25.501644736842106,
+        "width": 31.17175608954572,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-09T10:51:12.650Z"
+  },
+  {
+    "id": "79b4d545-92de-4410-8193-42116b669bc0",
+    "documentId": "e01e169a-a797-408e-8c71-87282a18a90e",
+    "pageNumber": 1,
+    "selectedText": "mollis lectus. Vivamus consectetuer risus et tortor. Lorem\nPage 1\n2\nipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 40.86426363329147,
+        "y": 90.34210526315789,
+        "width": 53.32817472618997,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 92.02252213896458,
+        "y": 96.85032894736842,
+        "width": 6.887559604904638,
+        "height": 2.3075657894736845
+      },
+      {
+        "x": 0,
+        "y": 99.78947368421053,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 104.73190789473685,
+        "width": 84.3538788423876,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 193.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-09T14:13:06.542Z"
+  },
+  {
+    "id": "9d632bd1-4eb7-4fbf-b855-f361a25306d8",
+    "documentId": "e266237d-74be-44dd-bbca-7f77939fb862",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\nPage 1\n2\nipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 92.02252213896458,
+        "y": 96.85032894736842,
+        "width": 6.887559604904638,
+        "height": 2.3075657894736845
+      },
+      {
+        "x": 0,
+        "y": 99.78947368421053,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 104.73190789473685,
+        "width": 73.13698916734077,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 193.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-09T14:14:02.919Z"
+  },
+  {
+    "id": "23fb2e50-b839-4eb0-bab7-f26e21cfb127",
+    "documentId": "e48ff49a-e113-4567-b139-a67d88df79b5",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\nPage 1\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 92.02252213896458,
+        "y": 96.85032894736842,
+        "width": 6.887559604904638,
+        "height": 2.3075657894736845
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:41:58.634Z"
+  },
+  {
+    "id": "84f19a5a-522b-4057-b319-19347a4333a0",
+    "documentId": "fb9c15b3-a44e-4127-b70e-689012c84b22",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:44:26.820Z"
+  },
+  {
+    "id": "9734297a-d2ed-463d-8832-06f049d646ef",
+    "documentId": "e30d19e1-3e0e-45a7-a2ec-965314a5f386",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:48:11.807Z"
+  },
+  {
+    "id": "8e3148ed-c467-46a9-8954-2c0338fba85e",
+    "documentId": "e30d19e1-3e0e-45a7-a2ec-965314a5f386",
+    "pageNumber": 2,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 42.84754449080381,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:48:11.834Z"
+  },
+  {
+    "id": "625ca032-2d8e-4a5e-8031-772691a0620e",
+    "documentId": "75ae1e11-f76b-40a2-8412-dbf3ca614eaa",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.66331743869209,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:50:10.910Z"
+  },
+  {
+    "id": "93eae67f-d348-47de-aab8-333ca7a39dd5",
+    "documentId": "75ae1e11-f76b-40a2-8412-dbf3ca614eaa",
+    "pageNumber": 2,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 43.40811581312798,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:50:10.937Z"
+  },
+  {
+    "id": "0ac006c8-e3a2-4f7d-aa2a-870a918772a9",
+    "documentId": "468dcdde-d0bb-4d78-a826-35b730556c9f",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:53:23.145Z"
+  },
+  {
+    "id": "5fd9d62d-468e-4f90-aadc-94c55ee35a1d",
+    "documentId": "468dcdde-d0bb-4d78-a826-35b730556c9f",
+    "pageNumber": 2,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 42.84754449080381,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:53:23.173Z"
+  },
+  {
+    "id": "2043e33c-164b-4f53-b248-97e392608498",
+    "documentId": "288e4703-2bcd-40d0-8c5f-a995dc2023be",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:55:06.087Z"
+  },
+  {
+    "id": "d10e8abd-f491-4e5f-b075-de3d574529dc",
+    "documentId": "288e4703-2bcd-40d0-8c5f-a995dc2023be",
+    "pageNumber": 2,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 42.84754449080381,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T09:55:06.118Z"
+  },
+  {
+    "id": "cb7806cf-981c-4cc0-9116-5928485635ab",
+    "documentId": "288e4703-2bcd-40d0-8c5f-a995dc2023be",
+    "pageNumber": 1,
+    "selectedText": "am nec ante. Sed lacinia, urna non tincidunt mattis, tortor neque\nadipiscing diam, a cursus ipsum ante quis turpis. Nulla facilisi. Ut fringilla.",
+    "rects": [
+      {
+        "x": 36.56691049684945,
+        "y": 53.91200657894737,
+        "width": 57.610651582723094,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 55.73190789473684,
+        "width": 68.72425547087875,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T09:56:40.526Z"
+  },
+  {
+    "id": "c3fc92cb-7d9f-4d8a-afd0-3c5db1f1bbfb",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "r? If these pages are all the same size, can",
+    "rects": [
+      {
+        "x": 22.693665216014562,
+        "y": 25.501644736842106,
+        "width": 51.78865853707212,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T10:05:40.018Z"
+  },
+  {
+    "id": "d027c46d-f687-4897-9a53-9ee57d6522cb",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "sum. Praesent mauris.",
+    "rects": [
+      {
+        "x": 28.501162412056157,
+        "y": 35.70148026315789,
+        "width": 20.897957284703892,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T10:12:21.961Z"
+  },
+  {
+    "id": "086e1a0b-fa59-4ba2-9283-df98e2c38a40",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "ortor. Pellentesque nibh. Aene",
+    "rects": [
+      {
+        "x": 40.67303816044363,
+        "y": 42.97203947368421,
+        "width": 27.276187241889478,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "green",
+    "author": "test",
+    "createdAt": "2026-04-10T10:12:31.717Z"
+  },
+  {
+    "id": "717f25a8-8429-48f6-8a72-5f979346c319",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "luctus non, massa. Fus",
+    "rects": [
+      {
+        "x": 46.05598553649736,
+        "y": 46.61184210526316,
+        "width": 21.312058784006723,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "pink",
+    "author": "test",
+    "createdAt": "2026-04-10T10:12:42.139Z"
+  },
+  {
+    "id": "921e0c04-e9b1-427b-af3d-007022085453",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 1,
+    "selectedText": "tellus consequat imperdiet. V",
+    "rects": [
+      {
+        "x": 22.66881043644627,
+        "y": 57.551809210526315,
+        "width": 26.645824629864183,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T10:20:01.391Z"
+  },
+  {
+    "id": "1595fa8b-cf8e-45a5-8368-7b115443be10",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 1,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 53.52912092078934,
+        "y": 90.34210526315789,
+        "width": 40.6633174386921,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T10:48:56.238Z"
+  },
+  {
+    "id": "191e3ded-441c-4f9c-9942-488fe95ff411",
+    "documentId": "d3e2b516-58b0-4c28-bb3b-cbb3b6926f81",
+    "pageNumber": 2,
+    "selectedText": "Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 42.84754449080381,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T10:48:56.264Z"
+  },
+  {
+    "id": "21091f72-6837-4b4c-a0d8-1dd258ca0bb2",
+    "documentId": "003a1eb7-5989-486c-94a2-b51bc89d784a",
+    "pageNumber": 2,
+    "selectedText": "In vel mi sit amet augue congue\n3\nelementum. Morbi in ipsum sit",
+    "rects": [
+      {
+        "x": 64.76427125021289,
+        "y": 90.34210526315789,
+        "width": 29.428532987589406,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T10:50:15.608Z"
+  },
+  {
+    "id": "ed176a2d-d75a-408f-9bc3-c257b408bc9c",
+    "documentId": "003a1eb7-5989-486c-94a2-b51bc89d784a",
+    "pageNumber": 3,
+    "selectedText": "In vel mi sit amet augue congue\n3\nelementum. Morbi in ipsum sit",
+    "rects": [
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 28.117574333170133,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T10:50:15.635Z"
+  },
+  {
+    "id": "3b749bf9-f75b-47ed-b40f-861f2117a996",
+    "documentId": "003a1eb7-5989-486c-94a2-b51bc89d784a",
+    "pageNumber": 1,
+    "selectedText": "purus\naliquam imperdiet. Maecenas aliquet mollis lectus. Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetu",
+    "rects": [
+      {
+        "x": 88.13972161316417,
+        "y": 88.52138157894737,
+        "width": 6.005701382088731,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 90.34210526315789,
+        "width": 88.28303781452232,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T11:51:24.673Z"
+  },
+  {
+    "id": "ab6442c6-4a67-4f2e-aac9-3405260638d4",
+    "documentId": "003a1eb7-5989-486c-94a2-b51bc89d784a",
+    "pageNumber": 2,
+    "selectedText": "purus\naliquam imperdiet. Maecenas aliquet mollis lectus. Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetu",
+    "rects": [
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 28.939474246157616,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T11:51:24.703Z"
+  },
+  {
+    "id": "1aa7a4bb-0e9e-40f3-9d4c-a58670f0548b",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "viverra vitae, ligula. Nulla ut felis in purus\naliquam imperdiet. Maecenas aliquet mollis lectus. Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante\ndapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet",
+    "rects": [
+      {
+        "x": 53.64785259361163,
+        "y": 88.52138157894737,
+        "width": 40.49757040164127,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 90.34210526315789,
+        "width": 88.28303781452232,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T12:13:41.958Z"
+  },
+  {
+    "id": "0eb9c505-b108-44b7-9ebc-eaf27eb94738",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 2,
+    "selectedText": "viverra vitae, ligula. Nulla ut felis in purus\naliquam imperdiet. Maecenas aliquet mollis lectus. Vivamus consectetuer risus et tortor. Lorem\n2\nipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante\ndapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet",
+    "rects": [
+      {
+        "x": 5.909400544959128,
+        "y": 4.7319078947368425,
+        "width": 88.28116684583617,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 6.551809210526316,
+        "width": 67.64061535411699,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 49.50932391008174,
+        "y": 93.76151315789474,
+        "width": 1.0920470027247973,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T12:13:42.002Z"
+  },
+  {
+    "id": "1c418271-53d7-4b0a-a2c8-dc1223e5c1e9",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet, consecte",
+    "rects": [
+      {
+        "x": 32.55917915531335,
+        "y": 32.06167763157895,
+        "width": 34.561074072398675,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T12:14:22.029Z"
+  },
+  {
+    "id": "52a1e1a5-479b-41f4-a915-53ec7c495982",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "auris. Fusce nec tellus sed augue s",
+    "rects": [
+      {
+        "x": 43.863384860088125,
+        "y": 35.70148026315789,
+        "width": 31.862467835969433,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "green",
+    "author": "test",
+    "createdAt": "2026-04-10T12:14:29.094Z"
+  },
+  {
+    "id": "3dbbc9d3-1633-436b-9ebf-1cad4d2dd3b8",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "tibulum lacinia arcu eget",
+    "rects": [
+      {
+        "x": 17.171324436281292,
+        "y": 37.52138157894736,
+        "width": 23.494254795666937,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "pink",
+    "author": "test",
+    "createdAt": "2026-04-10T12:14:36.711Z"
+  },
+  {
+    "id": "f5c76c58-3b02-4fe5-bd80-4e0f68d47017",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "imis in faucibus orci luctus et ultric",
+    "rects": [
+      {
+        "x": 39.46850852030824,
+        "y": 64.82154605263158,
+        "width": 31.264285885345707,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "purple",
+    "author": "test",
+    "createdAt": "2026-04-10T12:14:49.081Z"
+  },
+  {
+    "id": "65acbbfb-467d-4bae-a79a-2bb861f76aed",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "urabitur tortor. Pellentesque nibh. Aenean",
+    "rects": [
+      {
+        "x": 32.6067267061904,
+        "y": 42.97203947368421,
+        "width": 38.184666438713386,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "orange",
+    "author": "test",
+    "createdAt": "2026-04-10T12:15:25.168Z"
+  },
+  {
+    "id": "f7c5e77c-8ff7-47ee-8697-f090d033547c",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "cing elit. Integer",
+    "rects": [
+      {
+        "x": 75.55770666138028,
+        "y": 32.06167763157895,
+        "width": 14.68262217674983,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T12:23:08.397Z"
+  },
+  {
+    "id": "8e1bce7b-8b23-41e7-aac0-5644d562348c",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "tion, and one cannot possibly b",
+    "rects": [
+      {
+        "x": 47.82435445759537,
+        "y": 23.07154605263158,
+        "width": 36.7896638709128,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T12:23:23.691Z"
+  },
+  {
+    "id": "e84450f4-4c55-45b5-a0b0-bafdab44749d",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "he other? If the",
+    "rects": [
+      {
+        "x": 13.101982095910678,
+        "y": 25.501644736842106,
+        "width": 18.65011106070121,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "green",
+    "author": "test",
+    "createdAt": "2026-04-10T12:23:38.060Z"
+  },
+  {
+    "id": "f4e947c0-486c-4b0b-99e1-ff1d13303378",
+    "documentId": "518d3341-60cb-4c48-a2e7-61e33e6fdbfa",
+    "pageNumber": 1,
+    "selectedText": "s PDF is three page",
+    "rects": [
+      {
+        "x": 9.875460216719707,
+        "y": 18.22203947368421,
+        "width": 24.875895528767344,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "pink",
+    "author": "test",
+    "createdAt": "2026-04-10T12:24:24.641Z"
+  },
+  {
+    "id": "a1f912ed-e3e9-4df1-bed7-2930b68fa015",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "ree pages long. Three long pag",
+    "rects": [
+      {
+        "x": 23.91237264108268,
+        "y": 18.22203947368421,
+        "width": 38.16553266561648,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "purple",
+    "author": "test",
+    "createdAt": "2026-04-10T12:35:13.056Z"
+  },
+  {
+    "id": "38a6d176-b967-45bd-b7b8-a52e77517552",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "s saying “three",
+    "rects": [
+      {
+        "x": 46.32211628012177,
+        "y": 20.651315789473685,
+        "width": 19.038969034719848,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "orange",
+    "author": "test",
+    "createdAt": "2026-04-10T12:35:19.464Z"
+  },
+  {
+    "id": "ccb50d29-d7d1-4284-b8dc-974bec205e41",
+    "documentId": "336455d9-7054-4136-bea9-bede69254e5b",
+    "pageNumber": 1,
+    "selectedText": "lla quis sem at nib",
+    "rects": [
+      {
+        "x": 65.83303508706574,
+        "y": 33.881578947368425,
+        "width": 16.467617772905314,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T12:35:28.796Z"
+  },
+  {
+    "id": "70bfb823-6e83-4a47-a15f-b2ce205ffc78",
+    "documentId": "91cccfe4-e5d2-4208-af34-66f22d5c56c4",
+    "pageNumber": 1,
+    "selectedText": "pages long. T",
+    "rects": [
+      {
+        "x": 27.94937840599455,
+        "y": 18.22203947368421,
+        "width": 17.17018730309094,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-10T12:37:10.423Z"
+  },
+  {
+    "id": "e4580e72-1be2-41fb-a533-33cba701a0e1",
+    "documentId": "91cccfe4-e5d2-4208-af34-66f22d5c56c4",
+    "pageNumber": 1,
+    "selectedText": "rem ipsum dolor sit",
+    "rects": [
+      {
+        "x": 34.87220369177878,
+        "y": 32.06167763157895,
+        "width": 18.145377759387774,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-10T12:37:18.519Z"
+  },
+  {
+    "id": "809012f1-561b-47ba-843c-8c8d1dca9c3c",
+    "documentId": "91cccfe4-e5d2-4208-af34-66f22d5c56c4",
+    "pageNumber": 1,
+    "selectedText": "gittis ipsum. Praesent mauri",
+    "rects": [
+      {
+        "x": 22.174762445184776,
+        "y": 35.70148026315789,
+        "width": 25.079536957701805,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "green",
+    "author": "test",
+    "createdAt": "2026-04-10T12:37:37.511Z"
+  },
+  {
+    "id": "78a03774-2a7e-4b7c-93e5-fbf5676e015e",
+    "documentId": "91cccfe4-e5d2-4208-af34-66f22d5c56c4",
+    "pageNumber": 1,
+    "selectedText": "menaeos. Curabitur sodales",
+    "rects": [
+      {
+        "x": 33.91102471208703,
+        "y": 39.3421052631579,
+        "width": 26.287151617315224,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "pink",
+    "author": "test",
+    "createdAt": "2026-04-10T12:37:46.360Z"
+  },
+  {
+    "id": "03c2b5e0-c0b3-4e14-a244-cc6897727ef9",
+    "documentId": "91cccfe4-e5d2-4208-af34-66f22d5c56c4",
+    "pageNumber": 1,
+    "selectedText": "Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem\nat dolor. Maecenas mattis. Sed convallis tristique se",
+    "rects": [
+      {
+        "x": 31.13074861365378,
+        "y": 42.97203947368421,
+        "width": 62.949140585086006,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 44.791940789473685,
+        "width": 48.16440509515497,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "purple",
+    "author": "test",
+    "createdAt": "2026-04-10T12:38:16.486Z"
+  },
+  {
+    "id": "4aa321c6-761d-4732-b24d-49762f6ee562",
+    "documentId": "91cccfe4-e5d2-4208-af34-66f22d5c56c4",
+    "pageNumber": 1,
+    "selectedText": "am nec ante. Sed lacinia, urna non tincidunt mattis, tortor neque\nadipiscing diam, a cursus ipsum ante quis turpis. Nulla facilisi. Ut",
+    "rects": [
+      {
+        "x": 36.56691049684945,
+        "y": 53.91200657894737,
+        "width": 57.610651582723094,
+        "height": 1.7368421052631577
+      },
+      {
+        "x": 5.909400544959128,
+        "y": 55.73190789473684,
+        "width": 60.88087201443291,
+        "height": 1.7368421052631577
+      }
+    ],
+    "color": "orange",
+    "author": "test",
+    "createdAt": "2026-04-10T12:38:31.747Z"
+  },
+  {
+    "id": "e17e2421-f27c-4702-835b-3065040d70c2",
+    "documentId": "ff3d507a-19b8-4adf-8fa8-8789472c5822",
+    "pageNumber": 3,
+    "selectedText": "bero sollicitudin euismod",
+    "rects": [
+      {
+        "x": 41.33119556416317,
+        "y": 70.12608292079207,
+        "width": 32.19195881477591,
+        "height": 2.2277227722772275
+      }
+    ],
+    "color": "yellow",
+    "author": "new user",
+    "createdAt": "2026-04-12T20:19:24.676Z"
+  },
+  {
+    "id": "853b7007-4fa5-4ed4-a87d-8b292469f6d8",
+    "documentId": "59d084fd-fb54-474f-b3e0-cd2d3f6e6e13",
+    "pageNumber": 1,
+    "selectedText": "orem ipsum dolor sit",
+    "rects": [
+      {
+        "x": 6.3400663860103625,
+        "y": 37.53198818897638,
+        "width": 27.437864313471504,
+        "height": 4.330708661417323
+      }
+    ],
+    "color": "yellow",
+    "author": "new user",
+    "createdAt": "2026-04-12T21:31:07.904Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "b87d79e8-c788-4c32-837e-298e318ab2e6",
+    "documentId": "59d084fd-fb54-474f-b3e0-cd2d3f6e6e13",
+    "pageNumber": 1,
+    "selectedText": "neque massa, scelerisque sit amet ligula eu, congue molestie mi.",
+    "rects": [
+      {
+        "x": 15.088649611398964,
+        "y": 55.37401574803149,
+        "width": 48.351481541450774,
+        "height": 2.5196850393700787
+      }
+    ],
+    "color": "yellow",
+    "author": "new user",
+    "createdAt": "2026-04-12T21:32:40.493Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "01811f2a-757e-46cf-b022-8854ff61f158",
+    "documentId": "02e5f591-d554-4480-bf06-c4819f30bc79",
+    "pageNumber": 1,
+    "selectedText": "orem ipsum dolor sit amet, co",
+    "rects": [
+      {
+        "x": 6.3400663860103625,
+        "y": 37.53198818897638,
+        "width": 39.26287240932643,
+        "height": 4.330708661417323
+      }
+    ],
+    "color": "yellow",
+    "author": "new user",
+    "createdAt": "2026-04-12T21:34:35.084Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "34b69077-d819-4046-aa8c-9e6e4cfd12cb",
+    "documentId": "a990ce71-0777-4513-af2e-cdf2c35d6073",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet,",
+    "rects": [
+      {
+        "x": 2.3075613079019073,
+        "y": 6.6941333327171435,
+        "width": 40.3897735013624,
+        "height": 0.8133707052524799
+      }
+    ],
+    "color": "yellow",
+    "author": "new user",
+    "createdAt": "2026-04-12T21:37:08.865Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "fddfbaaf-4625-4c55-9366-c2ecbafa7eb8",
+    "documentId": "a990ce71-0777-4513-af2e-cdf2c35d6073",
+    "pageNumber": 1,
+    "selectedText": "lerisque sit amet ligula eu,",
+    "rects": [
+      {
+        "x": 29.079742847411445,
+        "y": 10.045128209868128,
+        "width": 20.87874659400545,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "blue",
+    "author": "new user",
+    "createdAt": "2026-04-12T21:37:16.595Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "8e81c99e-cd70-4341-9697-7d60a50a1b90",
+    "documentId": "b9ca1b10-7264-4391-80df-fdf034c0fa4c",
+    "pageNumber": 1,
+    "selectedText": "ue massa, scelerisqu",
+    "rects": [
+      {
+        "x": 23.578047552028625,
+        "y": 24.64882425742574,
+        "width": 19.278582404641543,
+        "height": 1.4356435643564358
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:06:38.578Z"
+  },
+  {
+    "id": "f95bba24-9a41-4213-902e-636c6f3577a9",
+    "documentId": "25bbd0d7-9eed-4c30-9478-accb6614fc36",
+    "pageNumber": 1,
+    "selectedText": "ue massa, scelerisque sit",
+    "rects": [
+      {
+        "x": 23.578047552028625,
+        "y": 24.64882425742574,
+        "width": 23.61120656758797,
+        "height": 1.4356435643564358
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:07:09.282Z"
+  },
+  {
+    "id": "5699ed8c-0672-43d6-96b8-b9e87091fff7",
+    "documentId": "5cf6a390-034b-40cd-a4d3-4fc4e46d7111",
+    "pageNumber": 1,
+    "selectedText": "ue massa, scelerisque sit a",
+    "rects": [
+      {
+        "x": 18.35086001362398,
+        "y": 10.045128209868128,
+        "width": 20.771244891008177,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:08:34.202Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "05d8a9e3-31f6-43b4-afe2-98324c564668",
+    "documentId": "203872cc-9e74-4df8-ac8f-b762d16f2339",
+    "pageNumber": 1,
+    "selectedText": "sa, scelerisque sit amet ligula eu, congue",
+    "rects": [
+      {
+        "x": 23.901566757493185,
+        "y": 10.045128209868128,
+        "width": 32.24199591280654,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:11:24.802Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "557e200c-fb49-4a04-a3da-b6bd6811d9f0",
+    "documentId": "36b3cd24-5a9f-4a60-8699-0bf4dd17313f",
+    "pageNumber": 1,
+    "selectedText": "scelerisque sit amet ligula eu, congue molestie mi",
+    "rects": [
+      {
+        "x": 26.64445674386921,
+        "y": 10.045128209868128,
+        "width": 39.330722070844686,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:16:28.917Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "3ed19a56-759e-4dc3-985e-4492e202e384",
+    "documentId": "36b3cd24-5a9f-4a60-8699-0bf4dd17313f",
+    "pageNumber": 1,
+    "selectedText": "bitur semper arcu ac ligula se",
+    "rects": [
+      {
+        "x": 41.5616485013624,
+        "y": 11.757365972913831,
+        "width": 23.38641008174387,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-13T13:26:15.356Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "7aea2421-7c36-4c73-a4bb-b846b05de4e2",
+    "documentId": "2e636248-08ce-4211-a791-7a934ac83c4c",
+    "pageNumber": 1,
+    "selectedText": "sque sit amet ligula eu,",
+    "rects": [
+      {
+        "x": 31.621466280653955,
+        "y": 10.045128209868128,
+        "width": 19.015028950953678,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:26:46.436Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "2bbb864f-4ee5-4c18-96db-12d2ec9adce9",
+    "documentId": "221906e3-a8f5-4b34-a9c9-7feae8fb0e13",
+    "pageNumber": 1,
+    "selectedText": "met ligula eu, congue",
+    "rects": [
+      {
+        "x": 39.12104053133515,
+        "y": 10.045128209868128,
+        "width": 17.700527929155314,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T13:27:49.820Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "d15eabeb-921d-42c6-ae11-bab3e14d0edc",
+    "documentId": "221906e3-a8f5-4b34-a9c9-7feae8fb0e13",
+    "pageNumber": 1,
+    "selectedText": "est. Curabitur semper arcu ac ligula",
+    "rects": [
+      {
+        "x": 34.58468153950954,
+        "y": 11.757365972913831,
+        "width": 28.101583787465938,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-13T13:29:55.139Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "1c6a9c87-6ebd-4100-a86f-024822fa6293",
+    "documentId": "15e9f8f0-0712-49ec-a044-35a0600fef8f",
+    "pageNumber": 1,
+    "selectedText": "nec lacinia nisi. Ut ac dolor vitae odio",
+    "rects": [
+      {
+        "x": 17.28542234332425,
+        "y": 10.615874130883363,
+        "width": 29.344771798365123,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T14:13:05.686Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "b5f59cc1-7d37-4e50-8fb4-825df1175b7f",
+    "documentId": "7b272f50-b148-407b-8f04-b58c3bc6c59d",
+    "pageNumber": 1,
+    "selectedText": "the same du",
+    "rects": [
+      {
+        "x": 29.412238929187247,
+        "y": 23.07154605263158,
+        "width": 15.84294290568588,
+        "height": 2.3157894736842106
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-13T14:15:07.460Z"
+  },
+  {
+    "id": "66415dcd-bf2c-4a99-8258-83e3b3f18f6c",
+    "documentId": "f82cfffd-4fb3-401d-b54c-ee56ca15fe08",
+    "pageNumber": 13,
+    "selectedText": "tps://www.google-a",
+    "rects": [
+      {
+        "x": 19.239969606752748,
+        "y": 37.432484567901234,
+        "width": 27.041350470648872,
+        "height": 6.481481481481481
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-16T09:57:30.354Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "130772c9-3716-47d3-8d25-784c36d635e8",
+    "documentId": "f82cfffd-4fb3-401d-b54c-ee56ca15fe08",
+    "pageNumber": 14,
+    "selectedText": "npm install --save-dev sw-offline-google-analytics",
+    "rects": [
+      {
+        "x": 5.928355676156503,
+        "y": 32.616383744855966,
+        "width": 72.79289386890552,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-16T09:58:39.859Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "b41ed024-9703-4ee0-b4bd-a271622e6af9",
+    "documentId": "82fd6cad-87e8-4ae4-ade3-12a2c4f1eb6c",
+    "pageNumber": 6,
+    "selectedText": "a('create', 'UA-XXXXXXXX-Y', 'auto')",
+    "rects": [
+      {
+        "x": 8.283689286973742,
+        "y": 49.824781378600825,
+        "width": 54.15229444150571,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-16T10:12:08.487Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "e7583f78-9a5c-4dd4-97da-57665ae1e4fb",
+    "documentId": "55eea554-f7a1-4357-809f-74ac12e3eb00",
+    "pageNumber": 2,
+    "selectedText": "Progressive enhancement = content available to all users",
+    "rects": [
+      {
+        "x": 9.409360532407407,
+        "y": 31.552211934156375,
+        "width": 84.56552999990957,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-16T10:15:34.084Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "cad8c56c-cc77-41fd-9ef7-b51fffdff465",
+    "documentId": "55eea554-f7a1-4357-809f-74ac12e3eb00",
+    "pageNumber": 2,
+    "selectedText": "Test your site",
+    "rects": [
+      {
+        "x": 9.409360532407407,
+        "y": 48.02597736625515,
+        "width": 19.90124737774884,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-16T10:19:47.693Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "2190004a-985f-4a5e-8923-e18aaf3feb23",
+    "documentId": "6c9bf6cc-b083-4d4a-a35a-3aa67f47c585",
+    "pageNumber": 2,
+    "selectedText": "Presentation Tit",
+    "rects": [
+      {
+        "x": 8.896665219907407,
+        "y": 43.68971836419753,
+        "width": 29.174726980703845,
+        "height": 5.941358024691358
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-16T10:52:12.842Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "9727273a-9f44-44e4-995f-c38a81d5596c",
+    "documentId": "8d3124a8-5e09-4eec-9a2e-f23139a4008e",
+    "pageNumber": 2,
+    "selectedText": "Progressive enhancement",
+    "rects": [
+      {
+        "x": 9.409360532407407,
+        "y": 31.552211934156375,
+        "width": 38.716393929940686,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-16T11:13:02.362Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "578d10d0-e826-4a93-96f3-5e118f7b18f8",
+    "documentId": "8d3124a8-5e09-4eec-9a2e-f23139a4008e",
+    "pageNumber": 3,
+    "selectedText": "What is Google Analytics?",
+    "rects": [
+      {
+        "x": 4.408998842592593,
+        "y": 6.159979423868313,
+        "width": 71.18059794108072,
+        "height": 10.2880658436214
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-16T11:50:26.677Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "ab9d5cfb-a6cb-4208-97cc-85eee823f9ff",
+    "documentId": "46d5a30b-2f19-4fe3-bc05-a21ba57d523b",
+    "pageNumber": 1,
+    "selectedText": "Discoverabili",
+    "rects": [
+      {
+        "x": 4.38548900462963,
+        "y": 28.443287037037035,
+        "width": 41.256791573983655,
+        "height": 11.934156378600823
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-16T14:50:02.854Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "51cff661-d71c-4dbe-a5fd-69aac7a0370f",
+    "documentId": "5e1dd95d-1e8d-4f29-9391-b79eacd5cd3d",
+    "pageNumber": 1,
+    "selectedText": "Discoverabili\nty and",
+    "rects": [
+      {
+        "x": 4.38548900462963,
+        "y": 28.443287037037035,
+        "width": 41.256791573983655,
+        "height": 11.934156378600823
+      },
+      {
+        "x": 15.141239872685187,
+        "y": 40.88702417695473,
+        "width": 19.744979010687935,
+        "height": 11.934156378600823
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-20T12:24:19.705Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "053ce1d1-6376-4524-86e5-7ba5e001170a",
+    "documentId": "bffad8cc-eead-4216-a72e-efe63c830c58",
+    "pageNumber": 1,
+    "selectedText": "This PDF is three pages long",
+    "rects": [
+      {
+        "x": 5.909160539215686,
+        "y": 18.189709595959595,
+        "width": 35.877681557649105,
+        "height": 2.272727272727273
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-21T08:49:01.338Z"
+  },
+  {
+    "id": "7dce5101-e480-4302-bcd5-05bee3767caf",
+    "documentId": "bffad8cc-eead-4216-a72e-efe63c830c58",
+    "pageNumber": 1,
+    "selectedText": "Nulla facilisi. Integer lacinia sollicitudin massa. Cras\nmetus. Sed aliquet risus a tortor. Integer id quam",
+    "rects": [
+      {
+        "x": 45.59845768548305,
+        "y": 75.79308712121212,
+        "width": 48.54419184666054,
+        "height": 1.7676767676767675
+      },
+      {
+        "x": 5.909160539215686,
+        "y": 77.61304450757575,
+        "width": 44.09438987183415,
+        "height": 1.7676767676767675
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-21T08:49:34.791Z"
+  },
+  {
+    "id": "36a68aa2-493b-49dd-86f4-3d7d14bdcd14",
+    "documentId": "e1d0a802-3e8c-4b16-8c29-34acc502b325",
+    "pageNumber": 1,
+    "selectedText": "Vestibulum neque massa, scelerisque sit amet ligula eu, congue molestie mi. Praesent ut varius sem. Nullam at porttitor arcu, nec lacinia nisi. Ut ac dolor vitae odio interdum condimentum",
+    "rects": [
+      {
+        "x": 19.285522227533463,
+        "y": 10.045128209868128,
+        "width": 61.76281668260039,
+        "height": 0.4732338648741702
+      },
+      {
+        "x": 19.285522227533463,
+        "y": 10.615874130883363,
+        "width": 41.274796845124285,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-21T08:52:17.915Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "dafc2122-1351-4188-adb0-2194a2e6bc10",
+    "documentId": "e1d0a802-3e8c-4b16-8c29-34acc502b325",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "rects": [
+      {
+        "x": 21.579977294455066,
+        "y": 60.36573953189591,
+        "width": 54.23936424474187,
+        "height": 0.8133707052524799
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-21T08:52:47.026Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "91bb2bef-9754-45aa-9b18-e83b694dc7b4",
+    "documentId": "faa3b61a-d74d-491c-bfd4-f2cde801060e",
+    "pageNumber": 6,
+    "selectedText": "Lorem ipsum dolor sit ame",
+    "rects": [
+      {
+        "x": 7.849392361111112,
+        "y": 25.580150462962965,
+        "width": 32.752694023980034,
+        "height": 4.2592592592592595
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-21T08:54:12.176Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "beaff893-c428-4bf8-bbce-635ea6d2f262",
+    "documentId": "faa3b61a-d74d-491c-bfd4-f2cde801060e",
+    "pageNumber": 7,
+    "selectedText": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit.",
+    "rects": [
+      {
+        "x": 6.833767361111111,
+        "y": 25.575810185185183,
+        "width": 69.78019714355469,
+        "height": 4.2592592592592595
+      }
+    ],
+    "color": "blue",
+    "author": "test",
+    "createdAt": "2026-04-21T08:54:24.667Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "ab0dc810-4830-4f19-b466-a1eec3aa1579",
+    "documentId": "2d8f1260-70d3-45de-bf28-0bbdedda2f04",
+    "pageNumber": 1,
+    "selectedText": "Discoverabili\nty",
+    "rects": [
+      {
+        "x": 4.385850694444445,
+        "y": 28.400848765432094,
+        "width": 41.261418660481766,
+        "height": 11.975308641975309
+      },
+      {
+        "x": 15.141059027777779,
+        "y": 40.84683641975309,
+        "width": 5.638851589626736,
+        "height": 11.975308641975309
+      }
+    ],
+    "color": "yellow",
+    "author": "test",
+    "createdAt": "2026-04-21T09:04:12.161Z",
+    "editorKind": "pptx"
+  }
+]
