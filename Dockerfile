@@ -10,12 +10,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libreoffice \
     python3 \
     python3-pip \
+    python3-venv \
     fonts-dejavu \
     fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
 
-# Python dependencies used by export scripts
-RUN pip3 install --no-cache-dir python-pptx python-docx
+# Python dependencies used by export scripts (inside venv to avoid PEP 668 issues)
+RUN python3 -m venv /opt/pyenv
+ENV PATH="/opt/pyenv/bin:${PATH}"
+RUN pip install --no-cache-dir python-pptx python-docx
 
 COPY package*.json ./
 RUN npm install
