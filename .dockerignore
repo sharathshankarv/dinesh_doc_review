@@ -1,0 +1,12 @@
+.git
+.gitignore
+.next
+node_modules
+npm-debug.log
+yarn-error.log
+coverage
+.DS_Store
+.env
+.env.local
+.env.*.local
+.cursor
