@@ -721,5 +721,15 @@
     "originalPptxFilename": "e8f401e2-d3c2-4dca-a605-73191bfcf3bb.pptx",
     "pptxUrl": "/uploads/e8f401e2-d3c2-4dca-a605-73191bfcf3bb.pptx",
     "viewMode": "pptx"
+  },
+  {
+    "id": "7703b5f6-a8a1-43fa-b6c6-850297b2d1dd",
+    "name": "sample-local-pdf.pdf",
+    "filename": "7703b5f6-a8a1-43fa-b6c6-850297b2d1dd.pdf",
+    "size": 48691,
+    "url": "/uploads/7703b5f6-a8a1-43fa-b6c6-850297b2d1dd.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-04-22T00:22:17.117Z"
   }
 ]

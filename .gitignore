@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated at install/build from pdfjs-dist (same-origin worker for react-pdf)
+/public/pdf.worker.min.mjs
+
 # production
 /build
 

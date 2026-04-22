@@ -24,6 +24,7 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
+RUN node scripts/copy-pdf-worker.js
 RUN npm run build
 
 EXPOSE 3000

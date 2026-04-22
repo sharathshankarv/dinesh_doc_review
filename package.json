@@ -4,13 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "postinstall": "node scripts/copy-pdf-worker.js",
+    "prebuild": "node scripts/copy-pdf-worker.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "@cyntler/react-doc-viewer": "^1.17.1",
-    "@jvmr/pptx-to-html": "^1.0.1",
     "docx-preview": "^0.3.7",
     "lucide-react": "^1.7.0",
     "next": "^16.2.2",
