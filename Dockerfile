@@ -24,7 +24,8 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
-RUN node scripts/copy-pdf-worker.js
+# Same-origin pdf.js worker (no dependency on scripts/ being present in git)
+RUN mkdir -p public && cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/pdf.worker.min.mjs
 RUN npm run build
 
 EXPOSE 3000
