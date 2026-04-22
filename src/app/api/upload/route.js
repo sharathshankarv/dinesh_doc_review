@@ -5,11 +5,12 @@ import { v4 as uuidv4 } from 'uuid';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import os from 'os';
+import { getDataDir, getUploadsDir } from '@/lib/fileStorage';
 
 const execFileAsync = promisify(execFile);
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
+const DATA_DIR = getDataDir();
+const UPLOADS_DIR = getUploadsDir();
 const DOCUMENTS_FILE = path.join(DATA_DIR, 'documents.json');
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 
@@ -135,12 +136,12 @@ export async function POST(request) {
       if (extension === '.docx') {
         originalDocxFilename = `${id}.docx`;
         await writeFile(path.join(UPLOADS_DIR, originalDocxFilename), buffer);
-        docxUrl = `/uploads/${originalDocxFilename}`;
+        docxUrl = `/api/uploads/${originalDocxFilename}`;
         outputBuffer = await convertOfficeBufferToPdf(buffer, file.name);
       } else if (extension === '.pptx') {
         originalPptxFilename = `${id}.pptx`;
         await writeFile(path.join(UPLOADS_DIR, originalPptxFilename), buffer);
-        pptxUrl = `/uploads/${originalPptxFilename}`;
+        pptxUrl = `/api/uploads/${originalPptxFilename}`;
         outputBuffer = await convertOfficeBufferToPdf(buffer, file.name);
       } else {
         outputBuffer = await convertOfficeBufferToPdf(buffer, file.name);
@@ -162,7 +163,7 @@ export async function POST(request) {
       name: file.name,
       filename: outputBuffer ? pdfFilename : originalPptxFilename,
       size: outputBuffer ? outputBuffer.length : buffer.length,
-      url: outputBuffer ? `/uploads/${pdfFilename}` : null,
+      url: outputBuffer ? `/api/uploads/${pdfFilename}` : null,
       sourceType: extension === '.pdf' ? 'pdf' : 'office',
       originalExtension: extension,
       uploadedAt: new Date().toISOString(),

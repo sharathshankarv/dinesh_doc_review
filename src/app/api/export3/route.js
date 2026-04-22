@@ -2,13 +2,14 @@ import { NextResponse } from 'next/server';
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import path from 'path';
 import { PDFDocument, PDFName, PDFString, StandardFonts, rgb } from 'pdf-lib';
+import { getDataDir, getUploadsDir, getReviewedDir } from '@/lib/fileStorage';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = getDataDir();
 const DOCUMENTS_FILE = path.join(DATA_DIR, 'documents.json');
 const ANNOTATIONS_FILE = path.join(DATA_DIR, 'annotations.json');
 const COMMENTS_FILE = path.join(DATA_DIR, 'comments.json');
-const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
-const REVIEWED_DIR = path.join(process.cwd(), 'public', 'reviewed');
+const UPLOADS_DIR = getUploadsDir();
+const REVIEWED_DIR = getReviewedDir();
 
 async function readJsonFile(filePath, fallbackValue) {
   try {
@@ -825,7 +826,7 @@ export async function POST(request) {
 
     return NextResponse.json({
       success: true,
-      reviewedUrl: `/reviewed/${outputFilename}`,
+      reviewedUrl: `/api/reviewed/${outputFilename}`,
       format: 'pdf',
       submittedAt: new Date().toISOString(),
     });

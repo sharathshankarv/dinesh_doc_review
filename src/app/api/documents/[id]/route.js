@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { readFile, writeFile, mkdir } from 'fs/promises';
 import path from 'path';
+import { getDataDir } from '@/lib/fileStorage';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = getDataDir();
 const DOCUMENTS_FILE = path.join(DATA_DIR, 'documents.json');
 
 async function getDocuments() {

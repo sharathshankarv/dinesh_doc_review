@@ -5,15 +5,16 @@ import os from 'os';
 import { promisify } from 'util';
 import { execFile } from 'child_process';
 import { v4 as uuidv4 } from 'uuid';
+import { getDataDir, getUploadsDir, getReviewedDir } from '@/lib/fileStorage';
 
 const execFileAsync = promisify(execFile);
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = getDataDir();
 const DOCUMENTS_FILE = path.join(DATA_DIR, 'documents.json');
 const ANNOTATIONS_FILE = path.join(DATA_DIR, 'annotations.json');
 const COMMENTS_FILE = path.join(DATA_DIR, 'comments.json');
-const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
-const REVIEWED_DIR = path.join(process.cwd(), 'public', 'reviewed');
+const UPLOADS_DIR = getUploadsDir();
+const REVIEWED_DIR = getReviewedDir();
 const APPEND_SCRIPT = path.join(process.cwd(), 'scripts', 'append_docx_review_comments.py');
 
 async function readJsonFile(filePath, fallbackValue) {
@@ -107,7 +108,7 @@ export async function POST(request) {
 
       return NextResponse.json({
         success: true,
-        reviewedUrl: `/reviewed/${outputFilename}`,
+        reviewedUrl: `/api/reviewed/${outputFilename}`,
         format: 'docx',
         submittedAt: new Date().toISOString(),
       });

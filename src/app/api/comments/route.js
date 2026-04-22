@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { readFile, writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
+import { getDataDir } from '@/lib/fileStorage';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = getDataDir();
 const COMMENTS_FILE = path.join(DATA_DIR, 'comments.json');
 
 async function ensureDir() {

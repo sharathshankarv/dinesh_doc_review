@@ -6,15 +6,16 @@ import { promisify } from 'util';
 import { execFile } from 'child_process';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { v4 as uuidv4 } from 'uuid';
+import { getDataDir, getUploadsDir, getReviewedDir } from '@/lib/fileStorage';
 
 const execFileAsync = promisify(execFile);
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+const DATA_DIR = getDataDir();
 const DOCUMENTS_FILE = path.join(DATA_DIR, 'documents.json');
 const ANNOTATIONS_FILE = path.join(DATA_DIR, 'annotations.json');
 const COMMENTS_FILE = path.join(DATA_DIR, 'comments.json');
-const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
-const REVIEWED_DIR = path.join(process.cwd(), 'public', 'reviewed');
+const UPLOADS_DIR = getUploadsDir();
+const REVIEWED_DIR = getReviewedDir();
 const MACOS_SOFFICE_PATH = '/Applications/LibreOffice.app/Contents/MacOS/soffice';
 
 const COLOR_MAP = {
@@ -631,7 +632,7 @@ export async function POST(request) {
     const outputPath = path.join(REVIEWED_DIR, outputFilename);
     await writeFile(outputPath, outputBuffer);
 
-    const reviewedUrl = `/reviewed/${outputFilename}`;
+    const reviewedUrl = `/api/reviewed/${outputFilename}`;
     const updatedDocs = documents.map((doc) =>
       doc.id === documentId
         ? {
