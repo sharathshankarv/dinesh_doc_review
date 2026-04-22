@@ -51,6 +51,9 @@ import { v4 as uuidv4 } from 'uuid';
 
 const ANNOTATION_COLOR_CYCLE = ['yellow', 'blue', 'green', 'pink', 'purple', 'orange'];
 
+/** PPTX “Exact” (Office Web Viewer). Set `true` to show the toggle again. */
+const PPTX_EXACT_MODE_ENABLED = false;
+
 export default function ViewerPage({ params }) {
   const resolvedParams = use(params);
   const documentId = resolvedParams.id;
@@ -67,7 +70,7 @@ export default function ViewerPage({ params }) {
   const [colorIndex, setColorIndex] = useState(0);
   const [exportingAppendix, setExportingAppendix] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [pptxViewMode, setPptxViewMode] = useState('exact');
+  const [pptxViewMode, setPptxViewMode] = useState('annotate');
   const [publicPptxUrl, setPublicPptxUrl] = useState(null);
   const [pptxExactViewError, setPptxExactViewError] = useState('');
   const docxViewerRef = useRef(null);
@@ -104,9 +107,16 @@ export default function ViewerPage({ params }) {
       : 'pdf';
   const isDocxMode = Boolean(document?.docxUrl && viewMode === 'docx');
   const isPptxMode = Boolean(document?.pptxUrl && document?.originalExtension?.toLowerCase() === '.pptx');
-  const isPptxExactMode = isPptxMode && pptxViewMode === 'exact';
+  const isPptxExactMode = isPptxMode && PPTX_EXACT_MODE_ENABLED && pptxViewMode === 'exact';
 
   useEffect(() => {
+    if (!PPTX_EXACT_MODE_ENABLED) {
+      setPublicPptxUrl(null);
+      setPptxExactViewError('');
+      if (pptxViewMode === 'exact') setPptxViewMode('annotate');
+      return;
+    }
+
     if (!isPptxMode || !document?.pptxUrl || typeof window === 'undefined') {
       setPublicPptxUrl(null);
       setPptxExactViewError('');
@@ -441,7 +451,7 @@ export default function ViewerPage({ params }) {
               <ScrollText size={16} />
               {exportingAppendix ? 'Exporting…' : isDocxMode ? 'Export' : isPptxMode ? 'Export' : 'Export 3'}
             </button>
-            {isPptxMode && (
+            {isPptxMode && PPTX_EXACT_MODE_ENABLED && (
               <>
                 <button
                   className={`toolbar-action-btn ${pptxViewMode === 'annotate' ? '' : 'toolbar-action-btn--secondary'}`}
