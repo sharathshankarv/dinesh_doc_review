@@ -69,6 +69,10 @@ export default function ViewerPage({ params }) {
   const [popoverData, setPopoverData] = useState(null);
   const [colorIndex, setColorIndex] = useState(0);
   const [exportingAppendix, setExportingAppendix] = useState(false);
+  const [exportingPptxComments, setExportingPptxComments] = useState(false);
+  const [exportingDocxComments, setExportingDocxComments] = useState(false);
+  const [exportingPdfComments, setExportingPdfComments] = useState(false);
+  const [exportingPdfGutterComments, setExportingPdfGutterComments] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [pptxViewMode, setPptxViewMode] = useState('annotate');
   const [publicPptxUrl, setPublicPptxUrl] = useState(null);
@@ -251,7 +255,15 @@ export default function ViewerPage({ params }) {
   }, []);
 
   const handleExportAppendixPdf = useCallback(async () => {
-    if (!document?.id || exportingAppendix) return;
+    if (
+      !document?.id ||
+      exportingAppendix ||
+      exportingPptxComments ||
+      exportingDocxComments ||
+      exportingPdfComments
+      || exportingPdfGutterComments
+    )
+      return;
     setExportingAppendix(true);
     setSubmitError('');
 
@@ -336,7 +348,206 @@ export default function ViewerPage({ params }) {
     } finally {
       setExportingAppendix(false);
     }
-  }, [document, exportingAppendix, isDocxMode, isPptxMode]);
+  }, [
+    document,
+    exportingAppendix,
+    exportingPptxComments,
+    exportingDocxComments,
+    exportingPdfComments,
+    exportingPdfGutterComments,
+    isDocxMode,
+    isPptxMode,
+  ]);
+
+  const handleExportPptxComments = useCallback(async () => {
+    if (
+      !document?.id ||
+      exportingAppendix ||
+      exportingPptxComments ||
+      exportingDocxComments ||
+      exportingPdfComments ||
+      !isPptxMode
+    )
+      return;
+    setExportingPptxComments(true);
+    setSubmitError('');
+
+    try {
+      const res = await fetch('/api/export-pptx-comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ documentId: document.id }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        throw new Error(payload.message || payload.error || 'Failed to export PPTX comments');
+      }
+      const fileResponse = await fetch(payload.reviewedUrl);
+      if (!fileResponse.ok) {
+        throw new Error('Exported PPTX could not be downloaded');
+      }
+      const fileBlob = await fileResponse.blob();
+      const reviewedFilename = payload.reviewedUrl.split('/').pop() || 'review-comments.pptx';
+      const objectUrl = window.URL.createObjectURL(fileBlob);
+      const downloadLink = window.document.createElement('a');
+      downloadLink.href = objectUrl;
+      downloadLink.download = reviewedFilename;
+      window.document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setExportingPptxComments(false);
+    }
+  }, [
+    document,
+    exportingAppendix,
+    exportingPptxComments,
+    exportingDocxComments,
+    exportingPdfComments,
+    isPptxMode,
+  ]);
+
+  const handleExportDocxComments = useCallback(async () => {
+    if (
+      !document?.id ||
+      exportingAppendix ||
+      exportingDocxComments ||
+      exportingPdfComments ||
+      !isDocxMode
+    )
+      return;
+    setExportingDocxComments(true);
+    setSubmitError('');
+
+    try {
+      const res = await fetch('/api/export-docx-comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ documentId: document.id }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        throw new Error(payload.message || payload.error || 'Failed to export DOCX comments');
+      }
+      const fileResponse = await fetch(payload.reviewedUrl);
+      if (!fileResponse.ok) {
+        throw new Error('Exported DOCX could not be downloaded');
+      }
+      const fileBlob = await fileResponse.blob();
+      const reviewedFilename = payload.reviewedUrl.split('/').pop() || 'review-comments.docx';
+      const objectUrl = window.URL.createObjectURL(fileBlob);
+      const downloadLink = window.document.createElement('a');
+      downloadLink.href = objectUrl;
+      downloadLink.download = reviewedFilename;
+      window.document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setExportingDocxComments(false);
+    }
+  }, [document, exportingAppendix, exportingDocxComments, exportingPdfComments, isDocxMode]);
+
+  const handleExportPdfComments = useCallback(async () => {
+    if (
+      !document?.id ||
+      exportingAppendix ||
+      exportingPdfComments ||
+      exportingPdfGutterComments ||
+      isDocxMode ||
+      isPptxMode
+    )
+      return;
+    setExportingPdfComments(true);
+    setSubmitError('');
+
+    try {
+      const res = await fetch('/api/export-pdf-comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ documentId: document.id }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        throw new Error(payload.message || payload.error || 'Failed to export PDF comments');
+      }
+      const fileResponse = await fetch(payload.reviewedUrl);
+      if (!fileResponse.ok) {
+        throw new Error('Exported PDF could not be downloaded');
+      }
+      const fileBlob = await fileResponse.blob();
+      const reviewedFilename = payload.reviewedUrl.split('/').pop() || 'review-comments.pdf';
+      const objectUrl = window.URL.createObjectURL(fileBlob);
+      const downloadLink = window.document.createElement('a');
+      downloadLink.href = objectUrl;
+      downloadLink.download = reviewedFilename;
+      window.document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setExportingPdfComments(false);
+    }
+  }, [document, exportingAppendix, exportingPdfComments, exportingPdfGutterComments, isDocxMode, isPptxMode]);
+
+  const handleExportPdfGutterComments = useCallback(async () => {
+    if (
+      !document?.id ||
+      exportingAppendix ||
+      exportingPdfComments ||
+      exportingPdfGutterComments ||
+      isDocxMode ||
+      isPptxMode
+    )
+      return;
+
+    setExportingPdfGutterComments(true);
+    setSubmitError('');
+
+    try {
+      const res = await fetch('/api/export-pdf-gutter-comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ documentId: document.id }),
+      });
+      const payload = await res.json();
+      if (!res.ok) {
+        throw new Error(payload.message || payload.error || 'Failed to export PDF gutter comments');
+      }
+      const fileResponse = await fetch(payload.reviewedUrl);
+      if (!fileResponse.ok) {
+        throw new Error('Exported PDF could not be downloaded');
+      }
+      const fileBlob = await fileResponse.blob();
+      const reviewedFilename = payload.reviewedUrl.split('/').pop() || 'review-comments.pdf';
+      const objectUrl = window.URL.createObjectURL(fileBlob);
+      const downloadLink = window.document.createElement('a');
+      downloadLink.href = objectUrl;
+      downloadLink.download = reviewedFilename;
+      window.document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setExportingPdfGutterComments(false);
+    }
+  }, [
+    document,
+    exportingAppendix,
+    exportingPdfComments,
+    exportingPdfGutterComments,
+    isDocxMode,
+    isPptxMode,
+  ]);
 
   const handleSidebarAnnotationClick = useCallback(
     (annotation) => {
@@ -435,22 +646,86 @@ export default function ViewerPage({ params }) {
           {(isDocxMode || isPptxExactMode) && <div className="toolbar-center" />}
 
           <div className="toolbar-right">
-            <button
-              className="toolbar-action-btn toolbar-action-btn--secondary"
-              onClick={handleExportAppendixPdf}
-              disabled={exportingAppendix}
-              title={
-                isPptxMode
-                  ? 'Download PPTX with review/comment slides appended at the end'
-                  : isDocxMode
-                  ? 'Download DOCX with a Review comments appendix at the end'
-                  : 'Export 3 — comments on last page; link jumps to highlight'
-              }
-              id="export-appendix-btn"
-            >
-              <ScrollText size={16} />
-              {exportingAppendix ? 'Exporting…' : isDocxMode ? 'Export' : isPptxMode ? 'Export' : 'Export 3'}
-            </button>
+            {isPptxMode ? (
+              <>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportAppendixPdf}
+                  disabled={exportingAppendix || exportingPptxComments}
+                  title="Export — download PPTX with review/comment slides appended at the end"
+                  id="export-appendix-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingAppendix ? 'Exporting…' : 'Export'}
+                </button>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportPptxComments}
+                  disabled={exportingAppendix || exportingPptxComments}
+                  title="Export 2 — download PPTX with native PowerPoint comments"
+                  id="export-2-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingPptxComments ? 'Exporting…' : 'Export 2'}
+                </button>
+              </>
+            ) : isDocxMode ? (
+              <>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportAppendixPdf}
+                  disabled={exportingAppendix || exportingDocxComments}
+                  title="Export — download DOCX with a review comments appendix at the end"
+                  id="export-appendix-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingAppendix ? 'Exporting…' : 'Export'}
+                </button>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportDocxComments}
+                  disabled={exportingAppendix || exportingDocxComments}
+                  title="Export 2 — download DOCX with native Word comments (no appendix section)"
+                  id="export-2-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingDocxComments ? 'Exporting…' : 'Export 2'}
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportAppendixPdf}
+                  disabled={exportingAppendix || exportingPdfComments || exportingPdfGutterComments}
+                  title="Export 3 — comments on last page; link jumps to highlight"
+                  id="export-appendix-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingAppendix ? 'Exporting…' : 'Export 3'}
+                </button>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportPdfComments}
+                  disabled={exportingAppendix || exportingPdfComments || exportingPdfGutterComments}
+                  title="Export 2 — download PDF with embedded comment annotations (no appendix page)"
+                  id="export-2-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingPdfComments ? 'Exporting…' : 'Export 2'}
+                </button>
+                <button
+                  className="toolbar-action-btn toolbar-action-btn--secondary"
+                  onClick={handleExportPdfGutterComments}
+                  disabled={exportingAppendix || exportingPdfComments || exportingPdfGutterComments}
+                  title="Export 4 — comments rendered in the document gutter (side callouts)"
+                  id="export-4-btn"
+                >
+                  <ScrollText size={16} />
+                  {exportingPdfGutterComments ? 'Exporting…' : 'Export 4'}
+                </button>
+              </>
+            )}
             {isPptxMode && PPTX_EXACT_MODE_ENABLED && (
               <>
                 <button

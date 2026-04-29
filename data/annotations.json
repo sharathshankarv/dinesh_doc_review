@@ -1824,5 +1824,322 @@
     "author": "test",
     "createdAt": "2026-04-21T09:04:12.161Z",
     "editorKind": "pptx"
+  },
+  {
+    "id": "2dc5122d-2c5d-4dc1-a664-1047cf2cbe39",
+    "documentId": "2112c74c-8f8e-433e-a358-45eb0e87f789",
+    "pageNumber": 1,
+    "selectedText": "This PDF is three pages long",
+    "rects": [
+      {
+        "x": 5.909160539215686,
+        "y": 18.189709595959595,
+        "width": 35.87768654418148,
+        "height": 2.272727272727273
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-23T16:11:10.223Z"
+  },
+  {
+    "id": "7b1a0348-723c-4f64-9b5d-8f5e318d764d",
+    "documentId": "0d94b6dd-e69d-4df6-a997-36215039f414",
+    "pageNumber": 1,
+    "selectedText": "Low-dose aspirin for the prevention",
+    "rects": [
+      {
+        "x": 6.192226890756302,
+        "y": 13.25563524590164,
+        "width": 65.8507377560399,
+        "height": 3.3417402269861283
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-24T16:21:53.782Z"
+  },
+  {
+    "id": "7cd3cbf8-ecaa-43a5-afe2-8407db6eb659",
+    "documentId": "0d94b6dd-e69d-4df6-a997-36215039f414",
+    "pageNumber": 1,
+    "selectedText": "Carlo Patrono",
+    "rects": [
+      {
+        "x": 6.192226890756302,
+        "y": 21.704563366960908,
+        "width": 14.77393911666229,
+        "height": 1.8915510718789406
+      }
+    ],
+    "color": "blue",
+    "author": "tst user",
+    "createdAt": "2026-04-24T16:22:42.395Z"
+  },
+  {
+    "id": "774eba65-b902-42aa-a618-65f3273bf1aa",
+    "documentId": "0b96abe1-f440-46c1-84c9-5692c0118eba",
+    "pageNumber": 2,
+    "selectedText": "Progressive enhancement",
+    "rects": [
+      {
+        "x": 8.92361111111111,
+        "y": 31.22878086419753,
+        "width": 39.036509195963546,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-24T16:25:36.812Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "11424d5f-147f-411a-922c-2fa6ea6674d3",
+    "documentId": "0b96abe1-f440-46c1-84c9-5692c0118eba",
+    "pageNumber": 1,
+    "selectedText": "Discoverability",
+    "rects": [
+      {
+        "x": 5.687934027777778,
+        "y": 40.84683641975309,
+        "width": 38.692359924316406,
+        "height": 11.975308641975309
+      }
+    ],
+    "color": "blue",
+    "author": "tst user",
+    "createdAt": "2026-04-24T16:25:50.141Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "38241eb4-c1cc-4eb9-a2dc-62de5cadebc1",
+    "documentId": "68fa2bfd-577d-4076-b29b-fd484a08d97c",
+    "pageNumber": 1,
+    "selectedText": "Presentation",
+    "rects": [
+      {
+        "x": 8.499348958333334,
+        "y": 43.55324074074074,
+        "width": 23.572887844509548,
+        "height": 5.9259259259259265
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-28T19:54:26.471Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "163021d5-33f9-4ffe-95cb-537b5918c09d",
+    "documentId": "68fa2bfd-577d-4076-b29b-fd484a08d97c",
+    "pageNumber": 6,
+    "selectedText": "Lorem ipsum dolor sit amet",
+    "rects": [
+      {
+        "x": 7.849392361111112,
+        "y": 25.580150462962965,
+        "width": 33.52544148763021,
+        "height": 4.2592592592592595
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T07:10:58.957Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "4d4cd8e5-c94a-4112-a464-23501f5d69ed",
+    "documentId": "68fa2bfd-577d-4076-b29b-fd484a08d97c",
+    "pageNumber": 6,
+    "selectedText": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit",
+    "rects": [
+      {
+        "x": 7.849392361111112,
+        "y": 50.798611111111114,
+        "width": 68.44248453776042,
+        "height": 4.2592592592592595
+      }
+    ],
+    "color": "blue",
+    "author": "tst user",
+    "createdAt": "2026-04-29T07:23:51.972Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "0b251f2f-2bfa-4573-85e3-f00a7b063ce9",
+    "documentId": "85ad49f0-4d7c-462b-899a-82dfa2042624",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet",
+    "rects": [
+      {
+        "x": 5.915178571428571,
+        "y": 15.933412604042807,
+        "width": 39.76086015460872,
+        "height": 2.4375743162901307
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T07:28:17.208Z"
+  },
+  {
+    "id": "8356474d-d894-4d10-bc92-a990c19d845c",
+    "documentId": "91ef45f1-ce0d-471d-9c4f-5b2d7956a2c7",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet",
+    "rects": [
+      {
+        "x": 14.817054020100503,
+        "y": 6.6941333327171435,
+        "width": 28.589038944723615,
+        "height": 0.8133707052524799
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T07:31:23.849Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "0b459d0e-e856-4e12-b609-d2959b21ced0",
+    "documentId": "91ef45f1-ce0d-471d-9c4f-5b2d7956a2c7",
+    "pageNumber": 1,
+    "selectedText": "In non mauris justo. Duis vehicula mi vel mi pretium, a viverra erat efficitur.",
+    "rects": [
+      {
+        "x": 17.711212311557787,
+        "y": 36.32254769887722,
+        "width": 44.31454145728643,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "blue",
+    "author": "tst user",
+    "createdAt": "2026-04-29T07:32:34.542Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "68019107-9990-4dd5-bd3a-85b76eec783b",
+    "documentId": "fc76b928-4799-4ebb-b40b-37390799503d",
+    "pageNumber": 1,
+    "selectedText": "This PDF is three pages long",
+    "rects": [
+      {
+        "x": 5.909160539215686,
+        "y": 18.189709595959595,
+        "width": 35.87768654418148,
+        "height": 2.272727272727273
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T07:42:13.921Z"
+  },
+  {
+    "id": "39623f2e-df73-4e7d-87e6-2ca701c21533",
+    "documentId": "3aa30c56-8df0-4b28-ba26-805b9165f45c",
+    "pageNumber": 2,
+    "selectedText": "Progressive enhancement",
+    "rects": [
+      {
+        "x": 9.409722222222221,
+        "y": 31.572145061728396,
+        "width": 38.55039808485243,
+        "height": 6.790123456790123
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T08:46:56.319Z",
+    "editorKind": "pptx"
+  },
+  {
+    "id": "f4fdb51b-0695-4e96-ad3f-deda3812e276",
+    "documentId": "032a7efb-5d98-4959-bb40-80c03c70d3cd",
+    "pageNumber": 1,
+    "selectedText": "Lorem ipsum dolor sit amet",
+    "rects": [
+      {
+        "x": 14.817054020100503,
+        "y": 6.6941333327171435,
+        "width": 28.589038944723615,
+        "height": 0.8133707052524799
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T08:53:34.032Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "7186b9f5-c6d1-4318-81c7-b8b445fd7fa1",
+    "documentId": "032a7efb-5d98-4959-bb40-80c03c70d3cd",
+    "pageNumber": 1,
+    "selectedText": "Vestibulum neque massa",
+    "rects": [
+      {
+        "x": 17.711212311557787,
+        "y": 10.045128209868128,
+        "width": 14.207757537688442,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "blue",
+    "author": "tst user",
+    "createdAt": "2026-04-29T09:24:33.009Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "3f764181-deab-4205-9399-d7e903fc1f77",
+    "documentId": "032a7efb-5d98-4959-bb40-80c03c70d3cd",
+    "pageNumber": 1,
+    "selectedText": "Maecenas sed egestas nulla",
+    "rects": [
+      {
+        "x": 39.63960427135678,
+        "y": 11.186620051898597,
+        "width": 16.92211055276382,
+        "height": 0.4732338648741702
+      }
+    ],
+    "color": "green",
+    "author": "tst user",
+    "createdAt": "2026-04-29T09:25:11.309Z",
+    "editorKind": "docx"
+  },
+  {
+    "id": "fef81a13-4c70-4ae8-afff-c90bbe448d35",
+    "documentId": "a573bd58-3a18-4d75-9dce-297bf2c93dfb",
+    "pageNumber": 1,
+    "selectedText": "This PDF is three pages long",
+    "rects": [
+      {
+        "x": 5.909160539215686,
+        "y": 18.189709595959595,
+        "width": 35.87768654418148,
+        "height": 2.272727272727273
+      }
+    ],
+    "color": "yellow",
+    "author": "tst user",
+    "createdAt": "2026-04-29T09:30:53.316Z"
+  },
+  {
+    "id": "02390893-ba7e-4f28-afc0-cbbc66b02d44",
+    "documentId": "a573bd58-3a18-4d75-9dce-297bf2c93dfb",
+    "pageNumber": 1,
+    "selectedText": "Quisque volutpat condimentum velit.",
+    "rects": [
+      {
+        "x": 5.909160539215686,
+        "y": 52.13364109848485,
+        "width": 34.025578717001125,
+        "height": 1.7676767676767675
+      }
+    ],
+    "color": "blue",
+    "author": "tst user",
+    "createdAt": "2026-04-29T09:36:12.043Z"
   }
 ]

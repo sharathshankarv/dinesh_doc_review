@@ -15,7 +15,7 @@ const ANNOTATIONS_FILE = path.join(DATA_DIR, 'annotations.json');
 const COMMENTS_FILE = path.join(DATA_DIR, 'comments.json');
 const UPLOADS_DIR = getUploadsDir();
 const REVIEWED_DIR = getReviewedDir();
-const APPEND_SCRIPT = path.join(process.cwd(), 'scripts', 'append_pptx_review_comments.py');
+const APPEND_SCRIPT = path.join(process.cwd(), 'scripts', 'append_pptx_review_appendix.py');
 
 async function readJsonFile(filePath, fallbackValue) {
   try {

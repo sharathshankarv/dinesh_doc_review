@@ -228,10 +228,11 @@ function wrapLine(text, maxChars = 95) {
 function buildInlineCommentText(thread) {
   if (!thread || thread.length === 0) return '';
   const sorted = [...thread].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-  const latest = sorted[sorted.length - 1];
-  const base = `${latest.author || 'Unknown'}: ${latest.text || ''}`.trim();
-  if (sorted.length === 1) return base;
-  return `${base} (+${sorted.length - 1} more)`;
+  // Show the full conversation (including replies) inside the PDF gutter callout.
+  // Each entry is rendered as "Author: message" and later wrapped into multiple lines.
+  return sorted
+    .map((c) => `${(c.author || 'Unknown').trim()}: ${String(c.text || '').trim() || '(empty)'}`)
+    .join('\n');
 }
 
 function clampColor(value) {
@@ -349,7 +350,7 @@ async function appendReviewSummaryPages(pdfDoc, annotations, comments) {
   }
 }
 
-async function buildAnnotatedPdf(document, annotations, comments) {
+export async function buildAnnotatedPdf(document, annotations, comments) {
   const sourcePdfPath = path.join(UPLOADS_DIR, document.filename);
   const sourcePdfBytes = await readFile(sourcePdfPath);
   const sourcePdfDoc = await PDFDocument.load(sourcePdfBytes);

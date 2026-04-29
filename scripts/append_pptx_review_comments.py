@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Append review-comment slides to an existing PPTX.
+"""Inject review comments as native PowerPoint comments.
 
 Usage:
   python3 append_pptx_review_comments.py <input.pptx> <output.pptx> <threads.json>
@@ -7,346 +7,53 @@ Usage:
 
 from __future__ import annotations
 
+import copy
 import json
+import os
+import re
 import sys
+import tempfile
+import uuid
+import zipfile
 from datetime import datetime
-
+from xml.etree import ElementTree as ET
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.oxml.xmlchemy import OxmlElement
-from pptx.util import Inches, Pt
+
+P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
+R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+PR_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
+A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
+
+COMMENT_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments"
+COMMENT_AUTHORS_REL_TYPE = (
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/commentAuthors"
+)
+COMMENT_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.presentationml.comment+xml"
+COMMENT_AUTHORS_CONTENT_TYPE = (
+    "application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml"
+)
+
+ET.register_namespace("p", P_NS)
+ET.register_namespace("r", R_NS)
+ET.register_namespace("a", A_NS)
 
 
-TITLE_BLUE = RGBColor(47, 85, 151)
-ACCENT_BLUE = RGBColor(61, 81, 181)
-LIGHT_BLUE = RGBColor(243, 246, 251)
-BORDER_GREY = RGBColor(210, 215, 223)
-TEXT_DARK = RGBColor(31, 41, 55)
-TEXT_MUTED = RGBColor(100, 116, 139)
+def _apply_visual_highlights(src_path: str, out_path: str, threads: list[dict]) -> None:
+    """Keep annotation highlights on source slides without adding appendix slides."""
+    prs = Presentation(src_path)
 
-
-def _fmt_dt(value: str | None) -> str:
-    if not value:
-        return "-"
-    try:
-        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-        return dt.strftime("%d %b %Y, %I:%M %p")
-    except Exception:
-        return str(value)
-
-
-def _clear_text_frame(text_frame):
-    text_frame.clear()
-    if text_frame.paragraphs:
-        text_frame.paragraphs[0].text = ""
-
-
-def _set_shape_fill(shape, rgb: RGBColor) -> None:
-    fill = shape.fill
-    fill.solid()
-    fill.fore_color.rgb = rgb
-
-
-def _set_shape_line(shape, rgb: RGBColor, width_pt: float = 1.0) -> None:
-    shape.line.color.rgb = rgb
-    shape.line.width = Pt(width_pt)
-
-
-def _set_shape_invisible_click_fill(shape) -> None:
-    """Make a shape clickable but visually transparent in PPT XML."""
-    sp_pr = shape._element.spPr
-    for child in list(sp_pr):
-        if child.tag.endswith("solidFill") or child.tag.endswith("gradFill") or child.tag.endswith("pattFill") or child.tag.endswith("blipFill") or child.tag.endswith("noFill"):
-            sp_pr.remove(child)
-
-    solid_fill = OxmlElement("a:solidFill")
-    srgb = OxmlElement("a:srgbClr")
-    srgb.set("val", "FFFFFF")
-    alpha = OxmlElement("a:alpha")
-    alpha.set("val", "0")
-    srgb.append(alpha)
-    solid_fill.append(srgb)
-    sp_pr.append(solid_fill)
-
-    parent = shape._element
-    for child in list(parent):
-        if child.tag.endswith("style"):
-            parent.remove(child)
-
-
-def _make_slide_standalone(slide) -> None:
-    """Hide master/layout artifacts so only explicit review content is shown."""
-    # Force a clean white background for this slide.
-    bg_fill = slide.background.fill
-    bg_fill.solid()
-    bg_fill.fore_color.rgb = RGBColor(255, 255, 255)
-
-    # Hide master shapes/placeholders (logos, headers, footers, date, etc.).
-    slide._element.set("showMasterSp", "0")
-    slide._element.set("showMasterPh", "0")
-
-
-def _remove_all_slide_shapes(slide) -> None:
-    sp_tree = slide.shapes._spTree
-    for shape in list(slide.shapes):
-        el = shape._element
-        if el in sp_tree:
-            sp_tree.remove(el)
-
-
-def _add_blank_appendix_slide(prs, thread, source_slide=None):
-    slide = prs.slides.add_slide(prs.slide_layouts[6])
-    _make_slide_standalone(slide)
-    _remove_all_slide_shapes(slide)
-
-    slide_w = prs.slide_width
-    text = (thread.get("selectedText", "") or "").strip() or "(no selection text)"
-    page_number = thread.get("pageNumber", "-")
-    comments = thread.get("comments") or []
-    message_count = len(comments)
-    fallback_author = thread.get("annotationAuthor", "Unknown")
-    fallback_created_at = thread.get("createdAt")
-
-    card_left = Inches(0.5)
-    card_top = Inches(0.75)
-    card_w = slide_w - Inches(1.0)
-    card_h = Inches(5.9)
-
-    card = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, card_left, card_top, card_w, card_h)
-    _set_shape_fill(card, RGBColor(255, 255, 255))
-    _set_shape_line(card, BORDER_GREY, 1.0)
-
-    # Left accent line similar to the sample.
-    accent = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, card_left, card_top, Inches(0.05), card_h)
-    _set_shape_fill(accent, ACCENT_BLUE)
-    accent.line.fill.background()
-
-    # Top row: explicit label plus selected text with enough vertical space
-    # to avoid clipping across PowerPoint renderers.
-    _add_textbox(
-        slide,
-        card_left + Inches(0.12),
-        card_top + Inches(0.08),
-        Inches(1.2),
-        Inches(0.22),
-        "Annotated text",
-        size=10,
-        bold=False,
-        color=TEXT_MUTED,
-        margin=0.02,
-    )
-    annotated_text_box = _add_textbox(
-        slide,
-        card_left + Inches(1.35),
-        card_top + Inches(0.03),
-        card_w - Inches(2.3),
-        Inches(0.42),
-        text,
-        size=14,
-        bold=False,
-        color=TEXT_DARK,
-        margin=0.02,
-        valign=MSO_ANCHOR.MIDDLE,
-    )
-    if source_slide is not None:
-        annotated_text_box.click_action.target_slide = source_slide
-    page_badge = slide.shapes.add_shape(
-        MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE,
-        card_left + card_w - Inches(0.85),
-        card_top + Inches(0.1),
-        Inches(0.55),
-        Inches(0.25),
-    )
-    _set_shape_fill(page_badge, RGBColor(241, 245, 249))
-    _set_shape_line(page_badge, BORDER_GREY, 0.7)
-    page_badge.adjustments[0] = 0.12
-    _add_textbox(
-        slide,
-        card_left + card_w - Inches(0.83),
-        card_top + Inches(0.09),
-        Inches(0.51),
-        Inches(0.23),
-        f"p.{page_number}",
-        size=10,
-        bold=False,
-        color=TEXT_MUTED,
-        align=PP_ALIGN.CENTER,
-        valign=MSO_ANCHOR.MIDDLE,
-        margin=0.02,
-    )
-
-    # Divider below top row.
-    divider = slide.shapes.add_shape(
-        MSO_AUTO_SHAPE_TYPE.RECTANGLE,
-        card_left + Inches(0.1),
-        card_top + Inches(0.46),
-        card_w - Inches(0.2),
-        Inches(0.01),
-    )
-    _set_shape_fill(divider, BORDER_GREY)
-    divider.line.fill.background()
-
-    _add_textbox(
-        slide,
-        card_left + Inches(0.12),
-        card_top + Inches(0.56),
-        Inches(3.2),
-        Inches(0.22),
-        "Conversation",
-        size=10,
-        bold=True,
-        color=TEXT_MUTED,
-    )
-    _add_textbox(
-        slide,
-        card_left + card_w - Inches(1.45),
-        card_top + Inches(0.56),
-        Inches(1.2),
-        Inches(0.22),
-        f"{message_count} message" + ("" if message_count == 1 else "s"),
-        size=10,
-        bold=False,
-        color=TEXT_MUTED,
-        align=PP_ALIGN.RIGHT,
-    )
-    _add_conversation_thread(
-        slide,
-        card_left + Inches(0.12),
-        card_top + Inches(0.78),
-        card_w - Inches(0.24),
-        card_h - Inches(0.95),
-        comments,
-        fallback_author,
-        fallback_created_at,
-    )
-
-    return slide
-
-
-def _add_textbox(slide, left, top, width, height, text, *, size=18, bold=False, color=TEXT_DARK,
-                 align=PP_ALIGN.LEFT, font_name="Calibri", margin=0.08, valign=MSO_ANCHOR.TOP):
-    box = slide.shapes.add_textbox(left, top, width, height)
-    tf = box.text_frame
-    tf.word_wrap = True
-    tf.margin_left = Inches(margin)
-    tf.margin_right = Inches(margin)
-    tf.margin_top = Inches(margin)
-    tf.margin_bottom = Inches(margin)
-    tf.vertical_anchor = valign
-    _clear_text_frame(tf)
-    p = tf.paragraphs[0]
-    p.alignment = align
-    run = p.add_run()
-    run.text = text
-    run.font.size = Pt(size)
-    run.font.bold = bold
-    run.font.color.rgb = color
-    run.font.name = font_name
-    return box
-
-
-def _add_conversation_thread(slide, left, top, width, height, comments, fallback_author, fallback_created_at):
-    box = slide.shapes.add_textbox(left, top, width, height)
-    tf = box.text_frame
-    tf.word_wrap = True
-    tf.margin_left = Inches(0.02)
-    tf.margin_right = Inches(0.02)
-    tf.margin_top = Inches(0.02)
-    tf.margin_bottom = Inches(0.02)
-    tf.vertical_anchor = MSO_ANCHOR.TOP
-    tf.clear()
-
-    thread_comments = comments or [{
-        "author": fallback_author,
-        "text": "No comments in this thread.",
-        "createdAt": fallback_created_at,
-    }]
-
-    for index, comment in enumerate(thread_comments):
-        meta = tf.paragraphs[0] if index == 0 else tf.add_paragraph()
-        meta.space_before = Pt(0)
-        meta.space_after = Pt(2)
-        meta_run = meta.add_run()
-        meta_run.text = f"{comment.get('author') or fallback_author}  ·  {_fmt_dt(comment.get('createdAt') or fallback_created_at)}"
-        meta_run.font.size = Pt(11)
-        meta_run.font.bold = True
-        meta_run.font.color.rgb = TEXT_DARK
-        meta_run.font.name = "Calibri"
-
-        body = tf.add_paragraph()
-        body.space_before = Pt(0)
-        body.space_after = Pt(10)
-        body_run = body.add_run()
-        body_run.text = f"Comment: {(comment.get('text', '') or '').strip() or '(empty)'}"
-        body_run.font.size = Pt(13)
-        body_run.font.bold = False
-        body_run.font.color.rgb = TEXT_DARK
-        body_run.font.name = "Calibri"
-
-    return box
-
-
-def _add_comment_card(slide, left, top, width, height, *, author, created_at, page_number, body):
-    card = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE, left, top, width, height)
-    _set_shape_fill(card, RGBColor(255, 255, 255))
-    _set_shape_line(card, BORDER_GREY, 1.2)
-    card.adjustments[0] = 0.08
-
-    header_h = Inches(0.55)
-    header = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.ROUNDED_RECTANGLE, left, top, width, header_h)
-    _set_shape_fill(header, LIGHT_BLUE)
-    _set_shape_line(header, LIGHT_BLUE, 0.5)
-    header.adjustments[0] = 0.08
-
-    _add_textbox(
-        slide,
-        left + Inches(0.12),
-        top + Inches(0.06),
-        width - Inches(1.7),
-        Inches(0.35),
-        f"Conversation: {author} | {_fmt_dt(created_at)}",
-        size=10,
-        bold=True,
-        color=ACCENT_BLUE,
-        valign=MSO_ANCHOR.MIDDLE,
-    )
-    _add_textbox(
-        slide,
-        left + width - Inches(1.35),
-        top + Inches(0.06),
-        Inches(1.15),
-        Inches(0.35),
-        f"Page {page_number if page_number else '-'}",
-        size=10,
-        bold=True,
-        color=ACCENT_BLUE,
-        align=PP_ALIGN.RIGHT,
-        valign=MSO_ANCHOR.MIDDLE,
-    )
-
-    _add_textbox(
-        slide,
-        left + Inches(0.14),
-        top + header_h + Inches(0.08),
-        width - Inches(0.28),
-        height - header_h - Inches(0.16),
-        f"Comment: {body or '(empty)'}",
-        size=10,
-        bold=False,
-        color=TEXT_DARK,
-    )
-
-
-def _highlight_original_selection(prs, threads, review_slides):
-    """Apply highlight + click target on original slides from stored annotation rects."""
-    for idx, thread in enumerate(threads):
-        page_number = int(thread.get("pageNumber", 0) or 0)
+    for thread in threads:
+        try:
+            page_number = int(thread.get("pageNumber", 0) or 0)
+        except Exception:
+            page_number = 0
         if page_number <= 0 or page_number > len(prs.slides):
             continue
+
         slide = prs.slides[page_number - 1]
-        target_review_slide = review_slides[idx] if idx < len(review_slides) else None
         rects = thread.get("rects") or []
         for rect in rects:
             try:
@@ -366,116 +73,359 @@ def _highlight_original_selection(prs, threads, review_slides):
             if width <= 0 or height <= 0:
                 continue
 
-            hl = slide.shapes.add_shape(
-                MSO_AUTO_SHAPE_TYPE.RECTANGLE,
-                left,
-                top,
-                width,
-                height,
-            )
-            _set_shape_fill(hl, RGBColor(255, 235, 120))
+            hl = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, left, top, width, height)
+            hl.fill.solid()
+            hl.fill.fore_color.rgb = RGBColor(255, 235, 120)
             hl.fill.transparency = 0.45
             hl.line.fill.background()
 
-            # Keep text readable by sending the visible highlight behind
-            # slide content.
+            # Keep source content readable by placing highlight behind text.
             sp = hl._element
             sp.getparent().remove(sp)
             slide.shapes._spTree.insert(2, sp)
 
-            # Put a nearly invisible hit area above the text. Using the same
-            # yellow tone avoids the white-box artifact some PPT viewers show
-            # for fully transparent white overlays.
-            if target_review_slide is not None:
-                link_shape = slide.shapes.add_shape(
-                    MSO_AUTO_SHAPE_TYPE.RECTANGLE,
-                    left,
-                    top,
-                    width,
-                    height,
-                )
-                # Keep a clickable hit area without visually blocking text.
-                _set_shape_invisible_click_fill(link_shape)
-                link_shape.line.fill.background()
-                link_shape.click_action.target_slide = target_review_slide
+    prs.save(out_path)
 
 
-def _add_review_slide(prs, thread, index, total):
-    layout = prs.slide_layouts[6]
-    slide = prs.slides.add_slide(layout)
-    _make_slide_standalone(slide)
+def _load_zip_entries(src_path: str) -> dict[str, bytes]:
+    entries: dict[str, bytes] = {}
+    with zipfile.ZipFile(src_path, "r") as zin:
+        for info in zin.infolist():
+            entries[info.filename] = zin.read(info.filename)
+    return entries
 
-    slide_w = prs.slide_width
-    slide_h = prs.slide_height
 
-    title_band = slide.shapes.add_shape(MSO_AUTO_SHAPE_TYPE.RECTANGLE, 0, 0, slide_w, Inches(1.0))
-    _set_shape_fill(title_band, TITLE_BLUE)
-    _set_shape_line(title_band, TITLE_BLUE, 0.5)
+def _save_zip_entries(dst_path: str, entries: dict[str, bytes]) -> None:
+    with zipfile.ZipFile(dst_path, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+        for name in sorted(entries.keys()):
+            zout.writestr(name, entries[name])
 
-    selected_text = thread.get("selectedText", "") or "(no selection text)"
-    _add_textbox(
-        slide,
-        Inches(0.45),
-        Inches(0.15),
-        slide_w - Inches(0.9),
-        Inches(0.55),
-        f"Annotated text: {selected_text}",
-        size=16,
-        bold=True,
-        color=RGBColor(255, 255, 255),
+
+def _parse_xml(entries: dict[str, bytes], path: str) -> ET.Element:
+    raw = entries.get(path)
+    if raw is None:
+        raise RuntimeError(f"Missing PPTX part: {path}")
+    return ET.fromstring(raw)
+
+
+def _write_xml(entries: dict[str, bytes], path: str, root: ET.Element) -> None:
+    entries[path] = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _coerce_iso(value: str | None) -> str:
+    if not value:
+        return datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return dt.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    except Exception:
+        return datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+
+
+def _get_root_tag_name(tag: str) -> str:
+    if "}" in tag:
+        return tag.split("}", 1)[1]
+    return tag
+
+
+def _get_or_create_slide_rels(entries: dict[str, bytes], slide_num: int) -> ET.Element:
+    rels_path = f"ppt/slides/_rels/slide{slide_num}.xml.rels"
+    if rels_path in entries:
+        return _parse_xml(entries, rels_path)
+    root = ET.Element(f"{{{PR_NS}}}Relationships")
+    _write_xml(entries, rels_path, root)
+    return root
+
+
+def _next_rel_id(rels_root: ET.Element) -> str:
+    max_id = 0
+    for rel in rels_root.findall(f"{{{PR_NS}}}Relationship"):
+        rid = rel.get("Id", "")
+        m = re.match(r"rId(\d+)$", rid)
+        if m:
+            max_id = max(max_id, int(m.group(1)))
+    return f"rId{max_id + 1}"
+
+
+def _ensure_comment_authors(entries: dict[str, bytes]) -> ET.Element:
+    authors_path = "ppt/commentAuthors.xml"
+    if authors_path in entries:
+        return _parse_xml(entries, authors_path)
+    root = ET.Element(f"{{{P_NS}}}cmAuthorLst")
+    _write_xml(entries, authors_path, root)
+    return root
+
+
+def _ensure_presentation_authors_relationship(entries: dict[str, bytes]) -> None:
+    rels_path = "ppt/_rels/presentation.xml.rels"
+    rels_root = _parse_xml(entries, rels_path)
+    for rel in rels_root.findall(f"{{{PR_NS}}}Relationship"):
+        if rel.get("Type") == COMMENT_AUTHORS_REL_TYPE and rel.get("Target") == "commentAuthors.xml":
+            return
+    rel = ET.SubElement(rels_root, f"{{{PR_NS}}}Relationship")
+    rel.set("Id", _next_rel_id(rels_root))
+    rel.set("Type", COMMENT_AUTHORS_REL_TYPE)
+    rel.set("Target", "commentAuthors.xml")
+    _write_xml(entries, rels_path, rels_root)
+
+
+def _ensure_content_types(entries: dict[str, bytes], comment_paths: list[str]) -> None:
+    root = _parse_xml(entries, "[Content_Types].xml")
+    overrides = root.findall(f"{{{CT_NS}}}Override")
+    has_authors = any(
+        ov.get("PartName") == "/ppt/commentAuthors.xml" and ov.get("ContentType") == COMMENT_AUTHORS_CONTENT_TYPE
+        for ov in overrides
     )
-    _add_textbox(
-        slide,
-        Inches(0.48),
-        Inches(0.68),
-        slide_w - Inches(0.96),
-        Inches(0.2),
-        f"Review comment {index} of {total}",
-        size=10,
-        bold=False,
-        color=RGBColor(230, 235, 255),
-    )
+    if not has_authors:
+        ov = ET.SubElement(root, f"{{{CT_NS}}}Override")
+        ov.set("PartName", "/ppt/commentAuthors.xml")
+        ov.set("ContentType", COMMENT_AUTHORS_CONTENT_TYPE)
 
-    _add_textbox(
-        slide,
-        Inches(0.6),
-        Inches(1.2),
-        slide_w - Inches(1.2),
-        Inches(0.32),
-        f"Annotated by: {thread.get('annotationAuthor', 'Unknown')}   |   Date: {_fmt_dt(thread.get('createdAt'))}",
-        size=11,
-        bold=False,
-        color=TEXT_MUTED,
-    )
+    existing_parts = {ov.get("PartName") for ov in overrides}
+    for path in comment_paths:
+        part_name = "/" + path
+        if part_name in existing_parts:
+            continue
+        ov = ET.SubElement(root, f"{{{CT_NS}}}Override")
+        ov.set("PartName", part_name)
+        ov.set("ContentType", COMMENT_CONTENT_TYPE)
+        existing_parts.add(part_name)
 
-    comments = thread.get("comments", [])
-    if not comments:
-      comments = [{
-          "author": thread.get("annotationAuthor", "Unknown"),
-          "text": "No comments in this thread.",
-          "createdAt": thread.get("createdAt"),
-      }]
+    _write_xml(entries, "[Content_Types].xml", root)
 
-    top = 1.8
-    card_h = 1.0
-    gap = 0.12
-    for comment in comments:
-        if top + card_h > 7.25:
-            break
-        _add_comment_card(
-            slide,
-            Inches(0.65),
-            Inches(top),
-            slide_w - Inches(1.3),
-            Inches(card_h),
-            author=comment.get("author", "Unknown"),
-            created_at=comment.get("createdAt"),
-            page_number=thread.get("pageNumber", 1),
-            body=(comment.get("text", "") or "").strip() or "(empty)",
+
+def _scan_next_comment_part_number(entries: dict[str, bytes]) -> int:
+    max_idx = 0
+    for name in entries.keys():
+        m = re.match(r"ppt/comments/comment(\d+)\.xml$", name)
+        if m:
+            max_idx = max(max_idx, int(m.group(1)))
+    return max_idx + 1
+
+
+def _build_author_maps(authors_root: ET.Element) -> tuple[dict[str, ET.Element], dict[int, int]]:
+    by_name: dict[str, ET.Element] = {}
+    idx_by_id: dict[int, int] = {}
+    for author in authors_root.findall(f"{{{P_NS}}}cmAuthor"):
+        name = author.get("name", "").strip()
+        if name:
+            by_name[name] = author
+        try:
+            author_id = int(author.get("id", "0"))
+        except Exception:
+            author_id = 0
+        try:
+            last_idx = int(author.get("lastIdx", "0"))
+        except Exception:
+            last_idx = 0
+        idx_by_id[author_id] = max(idx_by_id.get(author_id, 0), last_idx)
+    return by_name, idx_by_id
+
+
+def _initials(name: str) -> str:
+    parts = [p for p in re.split(r"\s+", name.strip()) if p]
+    if not parts:
+        return "U"
+    return "".join(part[0].upper() for part in parts[:2])[:2]
+
+
+def _ensure_author(
+    authors_root: ET.Element,
+    by_name: dict[str, ET.Element],
+    idx_by_id: dict[int, int],
+    name: str,
+) -> tuple[int, int]:
+    normalized = (name or "").strip() or "Unknown"
+    existing = by_name.get(normalized)
+    if existing is not None:
+        author_id = int(existing.get("id", "0"))
+        next_idx = idx_by_id.get(author_id, 0) + 1
+        idx_by_id[author_id] = next_idx
+        existing.set("lastIdx", str(next_idx))
+        return author_id, next_idx
+
+    next_author_id = 0
+    for v in idx_by_id.keys():
+        next_author_id = max(next_author_id, v)
+    next_author_id += 1
+    next_idx = 1
+    idx_by_id[next_author_id] = next_idx
+
+    el = ET.SubElement(authors_root, f"{{{P_NS}}}cmAuthor")
+    el.set("id", str(next_author_id))
+    el.set("name", normalized)
+    el.set("initials", _initials(normalized))
+    el.set("lastIdx", str(next_idx))
+    el.set("clrIdx", str((next_author_id - 1) % 8))
+    by_name[normalized] = el
+    return next_author_id, next_idx
+
+
+def _comment_text_for_item(thread: dict, comment: dict) -> str:
+    selected_text = (thread.get("selectedText") or "").strip()
+    body = (comment.get("text") or "").strip()
+    if selected_text and body:
+        return f"{selected_text}\n\n{body}"
+    if body:
+        return body
+    if selected_text:
+        return selected_text
+    return "(empty)"
+
+
+def _comment_text_with_reply_fallback(thread: dict, source_comments: list[dict]) -> str:
+    root_text = _comment_text_for_item(thread, source_comments[0])
+    if len(source_comments) <= 1:
+        return root_text
+
+    reply_lines = []
+    for reply in source_comments[1:]:
+        author = (reply.get("author") or "Unknown").strip() or "Unknown"
+        body = (reply.get("text") or "").strip() or "(empty)"
+        reply_lines.append(f"{author}: {body}")
+
+    return f"{root_text}\n\nReplies:\n" + "\n".join(reply_lines)
+
+
+def _append_reply(reply_list: ET.Element, text: str, author_id: int, created_at: str) -> None:
+    cm_reply = ET.SubElement(reply_list, f"{{{P_NS}}}cmReply")
+    cm_reply.set("id", "{" + str(uuid.uuid4()) + "}")
+    cm_reply.set("authorId", str(author_id))
+    cm_reply.set("created", created_at)
+
+    tx_body = ET.SubElement(cm_reply, f"{{{P_NS}}}txBody")
+    ET.SubElement(tx_body, f"{{{A_NS}}}bodyPr")
+    ET.SubElement(tx_body, f"{{{A_NS}}}lstStyle")
+    p = ET.SubElement(tx_body, f"{{{A_NS}}}p")
+    r = ET.SubElement(p, f"{{{A_NS}}}r")
+    t = ET.SubElement(r, f"{{{A_NS}}}t")
+    t.text = text
+
+
+def _position_from_thread(thread: dict, nth_on_slide: int) -> tuple[int, int]:
+    rects = thread.get("rects") or []
+    if rects:
+        try:
+            r = rects[0]
+            x = float(r.get("x", 5.0))
+            y = float(r.get("y", 5.0))
+            x_emu = int((x / 100.0) * 9144000)
+            y_emu = int((y / 100.0) * 6858000)
+            return max(10000, x_emu), max(10000, y_emu)
+        except Exception:
+            pass
+    base_x = 350000
+    base_y = 300000 + nth_on_slide * 220000
+    return base_x, base_y
+
+
+def _create_comment_part(entries: dict[str, bytes], part_path: str) -> ET.Element:
+    root = ET.Element(f"{{{P_NS}}}cmLst")
+    _write_xml(entries, part_path, root)
+    return root
+
+
+def _append_comments(entries: dict[str, bytes], threads: list[dict]) -> list[str]:
+    comment_paths_written: list[str] = []
+    authors_root = _ensure_comment_authors(entries)
+    _ensure_presentation_authors_relationship(entries)
+    by_name, idx_by_id = _build_author_maps(authors_root)
+
+    next_part_num = _scan_next_comment_part_number(entries)
+    comments_part_by_slide: dict[int, tuple[str, ET.Element]] = {}
+    comment_count_by_slide: dict[int, int] = {}
+
+    for thread in threads:
+        try:
+            slide_num = int(thread.get("pageNumber", 0) or 0)
+        except Exception:
+            slide_num = 0
+        if slide_num <= 0:
+            continue
+        if f"ppt/slides/slide{slide_num}.xml" not in entries:
+            continue
+
+        rels_root = _get_or_create_slide_rels(entries, slide_num)
+
+        if slide_num not in comments_part_by_slide:
+            existing_rel = None
+            for rel in rels_root.findall(f"{{{PR_NS}}}Relationship"):
+                if rel.get("Type") == COMMENT_REL_TYPE:
+                    existing_rel = rel
+                    break
+
+            if existing_rel is not None:
+                target = existing_rel.get("Target", "")
+                part_path = f"ppt/slides/{target}".replace("ppt/slides/../", "ppt/")
+                part_path = part_path.replace("ppt//", "ppt/")
+                root = _parse_xml(entries, part_path) if part_path in entries else _create_comment_part(entries, part_path)
+            else:
+                part_path = f"ppt/comments/comment{next_part_num}.xml"
+                next_part_num += 1
+                root = _create_comment_part(entries, part_path)
+                rel = ET.SubElement(rels_root, f"{{{PR_NS}}}Relationship")
+                rel.set("Id", _next_rel_id(rels_root))
+                rel.set("Type", COMMENT_REL_TYPE)
+                rel.set("Target", f"../comments/{part_path.rsplit('/', 1)[-1]}")
+                _write_xml(entries, f"ppt/slides/_rels/slide{slide_num}.xml.rels", rels_root)
+
+            comments_part_by_slide[slide_num] = (part_path, root)
+            comment_count_by_slide[slide_num] = len(root.findall(f"{{{P_NS}}}cm"))
+            if part_path not in comment_paths_written:
+                comment_paths_written.append(part_path)
+
+        part_path, comments_root = comments_part_by_slide[slide_num]
+        _ = part_path
+
+        source_comments = thread.get("comments") or []
+        if not source_comments:
+            source_comments = [
+                {
+                    "author": thread.get("annotationAuthor", "Unknown"),
+                    "text": "",
+                    "createdAt": thread.get("createdAt"),
+                }
+            ]
+
+        root_comment = source_comments[0]
+        root_author_name = (
+            root_comment.get("author") or thread.get("annotationAuthor") or "Unknown"
+        ).strip() or "Unknown"
+        root_author_id, root_author_idx = _ensure_author(
+            authors_root, by_name, idx_by_id, root_author_name
         )
-        top += card_h + gap
+        comment_count_by_slide[slide_num] += 1
+        x_emu, y_emu = _position_from_thread(thread, comment_count_by_slide[slide_num] - 1)
 
-    return slide
+        cm = ET.SubElement(comments_root, f"{{{P_NS}}}cm")
+        cm.set("authorId", str(root_author_id))
+        cm.set("dt", _coerce_iso(root_comment.get("createdAt") or thread.get("createdAt")))
+        cm.set("idx", str(root_author_idx))
+
+        pos = ET.SubElement(cm, f"{{{P_NS}}}pos")
+        pos.set("x", str(x_emu))
+        pos.set("y", str(y_emu))
+
+        text_el = ET.SubElement(cm, f"{{{P_NS}}}text")
+        text_el.text = _comment_text_with_reply_fallback(thread, source_comments)
+
+        if len(source_comments) > 1:
+            reply_list = ET.SubElement(cm, f"{{{P_NS}}}replyLst")
+            for reply in source_comments[1:]:
+                reply_author_name = (
+                    reply.get("author") or thread.get("annotationAuthor") or "Unknown"
+                ).strip() or "Unknown"
+                reply_author_id, _ = _ensure_author(
+                    authors_root, by_name, idx_by_id, reply_author_name
+                )
+                reply_text = (reply.get("text") or "").strip() or "(empty)"
+                reply_created = _coerce_iso(reply.get("createdAt") or thread.get("createdAt"))
+                _append_reply(reply_list, reply_text, reply_author_id, reply_created)
+
+        _write_xml(entries, comments_part_by_slide[slide_num][0], comments_root)
+
+    _write_xml(entries, "ppt/commentAuthors.xml", authors_root)
+    return comment_paths_written
 
 
 def main() -> None:
@@ -485,20 +435,26 @@ def main() -> None:
 
     src, out, jpath = sys.argv[1], sys.argv[2], sys.argv[3]
     with open(jpath, encoding="utf-8") as f:
-        data = json.load(f)
+        payload = json.load(f)
+    threads = payload.get("threads", [])
 
-    prs = Presentation(src)
-    threads = data.get("threads", [])
+    source_for_comment_injection = src
+    with tempfile.TemporaryDirectory(prefix="pptx-comments-") as tmpdir:
+        highlighted_path = os.path.join(tmpdir, "highlighted.pptx")
+        _apply_visual_highlights(src, highlighted_path, threads)
+        source_for_comment_injection = highlighted_path
 
-    review_slides = []
-    for thread in threads:
-        page_number = int(thread.get("pageNumber", 0) or 0)
-        source_slide = prs.slides[page_number - 1] if 0 < page_number <= len(prs.slides) else None
-        review_slides.append(_add_blank_appendix_slide(prs, thread, source_slide))
-
-    _highlight_original_selection(prs, threads, review_slides)
-
-    prs.save(out)
+        entries = _load_zip_entries(source_for_comment_injection)
+        original_entries = copy.deepcopy(entries)
+        try:
+            comment_paths = _append_comments(entries, threads)
+            if comment_paths:
+                _ensure_content_types(entries, comment_paths)
+            _save_zip_entries(out, entries)
+        except Exception:
+            # Keep export resilient; if comment injection fails, return highlighted file.
+            _save_zip_entries(out, original_entries)
+            raise
 
 
 if __name__ == "__main__":
