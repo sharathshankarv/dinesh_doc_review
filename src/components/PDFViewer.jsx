@@ -62,7 +62,9 @@ export default function PDFViewer({
                   pageNumber={pageNumber}
                   scale={scale}
                   renderTextLayer={true}
-                  renderAnnotationLayer={true}
+                  // Disable PDF.js HTML annotation overlay to preserve native visual fidelity
+                  // for complex shapes/stamps and avoid distorted/empty annotation boxes.
+                  renderAnnotationLayer={false}
                   loading={
                     <div style={{ width: 612 * scale, height: 792 * scale, background: '#f0f0f0' }} />
                   }

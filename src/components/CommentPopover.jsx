@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { X, Send } from 'lucide-react';
+import { X } from 'lucide-react';
 
 export default function CommentPopover({
   position,
@@ -34,8 +34,8 @@ export default function CommentPopover({
 
   // Keep popover within viewport
   const style = {
-    left: Math.min(position.x, window.innerWidth - 360),
-    top: Math.min(position.y, window.innerHeight - 280),
+    left: Math.min(position.x, window.innerWidth - 500),
+    top: Math.min(position.y, window.innerHeight - 320),
   };
 
   return (
@@ -72,12 +72,12 @@ export default function CommentPopover({
             id="comment-input"
           />
           <button
-            className="comment-submit-btn"
+            className="comment-submit-btn comment-submit-btn-text"
             onClick={handleSubmit}
             disabled={!text.trim() || submitting}
             id="comment-submit-btn"
           >
-            <Send size={16} />
+            {submitting ? 'Saving...' : 'Add'}
           </button>
         </div>
       </div>

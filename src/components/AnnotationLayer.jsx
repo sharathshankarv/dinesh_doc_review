@@ -17,7 +17,16 @@ export default function AnnotationLayer({
   onAnnotationClick,
 }) {
   const highlightElements = useMemo(() => {
-    return annotations.map((annotation) => {
+    // Keep native-imported PDF annotations in sidebar/workflow, but do not
+    // draw synthetic highlight boxes over the rendered PDF appearance.
+    const overlayAnnotations = annotations.filter(
+      (annotation) =>
+        annotation?.source !== 'native' &&
+        Array.isArray(annotation?.rects) &&
+        annotation.rects.length > 0
+    );
+
+    return overlayAnnotations.map((annotation) => {
       const color = ANNOTATION_COLORS[annotation.color] || ANNOTATION_COLORS.yellow;
       const isActive = activeAnnotationId === annotation.id;
 

@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   ZoomIn,
   ZoomOut,
-  MessageSquareText,
   MessageCirclePlus,
   ScrollText,
 } from 'lucide-react';
@@ -80,7 +79,7 @@ export default function ViewerPage({ params }) {
   const docxViewerRef = useRef(null);
 
   const { annotations, addAnnotation, getAnnotationsForPage } = useAnnotations(documentId);
-  const { addComment, getCommentsForAnnotation, getCommentCount } = useComments(documentId);
+  const { addComment, updateComment, getCommentsForAnnotation, getCommentCount } = useComments(documentId);
   const { selection, tooltipPosition, handleMouseUp, clearSelection } = useTextSelection();
 
   useEffect(() => {
@@ -759,8 +758,13 @@ export default function ViewerPage({ params }) {
               onClick={() => setSidebarOpen(!sidebarOpen)}
               title="Toggle Comments"
               id="toggle-sidebar-btn"
+              aria-label="Toggle comments sidebar"
             >
-              <MessageSquareText size={18} />
+              <span className="hamburger-icon" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
@@ -860,6 +864,7 @@ export default function ViewerPage({ params }) {
           getCommentsForAnnotation={getCommentsForAnnotation}
           getCommentCount={getCommentCount}
           onAddComment={addComment}
+          onUpdateComment={updateComment}
           username={username}
           userColor={userColor}
           documentKind={isDocxMode ? 'docx' : isPptxMode ? 'pptx' : 'pdf'}

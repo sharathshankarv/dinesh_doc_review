@@ -1,0 +1,1578 @@
+{
+  "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185": {
+    "processingVersion": 2,
+    "sections": [],
+    "chunks": [],
+    "extractedAnnotations": [
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 1,
+        "selectedText": "Create this in 3 Steps:\n1. Insert a Single Text\n2. Make it Under Line\n3. Click Action => Local Page => Page 2",
+        "text": "Create this in 3 Steps:\n1. Insert a Single Text\n2. Make it Under Line\n3. Click Action => Local Page => Page 2",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 70.01307189542484,
+            "y": 40.8080808080808,
+            "width": 2.1584967320261406,
+            "height": 1.9760101010101054
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 1,
+        "selectedText": "Align these Objects:\n1. Select Align Toolbar\n2. Click the Double Arrow icon for Multiple Selection\n3. Click these 9 objects one by one\n4. Select: Align Objects Left\n5. Space Objects Evenly Down\n6. Click anywhere outside the objects to finish",
+        "text": "Align these Objects:\n1. Select Align Toolbar\n2. Click the Double Arrow icon for Multiple Selection\n3. Click these 9 objects one by one\n4. Select: Align Objects Left\n5. Space Objects Evenly Down\n6. Click anywhere outside the objects to finish",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 70.01307189542484,
+            "y": 51.15151515151515,
+            "width": 2.1584967320261406,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 1,
+        "selectedText": "Create Next Page in 2 Steps:\n1. Create a Push Button Form Field \n    or Insert a SingleLine Text\n    or Insert a MultipleLine Text\n\n2. Add Action =>Named Action => Next Page",
+        "text": "Create Next Page in 2 Steps:\n1. Create a Push Button Form Field \n    or Insert a SingleLine Text\n    or Insert a MultipleLine Text\n\n2. Add Action =>Named Action => Next Page",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 70.01307189542484,
+            "y": 79.33838383838385,
+            "width": 2.1584967320261406,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "This is a Highlight Comment for Selected Original Text",
+        "text": "This is a Highlight Comment for Selected Original Text",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 21.883986928104576,
+            "y": 20.458333333333332,
+            "width": 56.23692810457517,
+            "height": 4.6590909090909065
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "This is a Cross-Out Comment for Selected Original Text",
+        "text": "This is a Cross-Out Comment for Selected Original Text",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 22.30392156862745,
+            "y": 27.541666666666664,
+            "width": 55.408496732026144,
+            "height": 3.2575757575757516
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "This is a UnderLine Comment for Selected Original Text",
+        "text": "This is a UnderLine Comment for Selected Original Text",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 23.774509803921568,
+            "y": 31.820707070707066,
+            "width": 49.63398692810458,
+            "height": 1.3775252525252486
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "Squiggly annotation",
+        "text": "Squiggly annotation",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 23.774509803921568,
+            "y": 34.21969696969697,
+            "width": 53.931372549019606,
+            "height": 4.660353535353538
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "Caret annotation",
+        "text": "Caret annotation",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 57.09313725490196,
+            "y": 40.22853535353536,
+            "width": 1.9411764705882346,
+            "height": 1.2222222222222232
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "StrikeOut annotation",
+        "text": "StrikeOut annotation",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 30.85947712418301,
+            "y": 39.90151515151515,
+            "width": 27.204248366013072,
+            "height": 1.3775252525252557
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 2,
+        "selectedText": "This is Add Note to Text Comment for Selected Original Text",
+        "text": "This is Add Note to Text Comment for Selected Original Text",
+        "author": "testxp",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 27.562091503267975,
+            "y": 42.30050505050505,
+            "width": 16.468954248366018,
+            "height": 1.3775252525252557
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "This is a rotated stamp!",
+        "text": "This is a rotated stamp!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.168300653594772,
+            "y": 10.19318181818182,
+            "width": 15.477124183006538,
+            "height": 8.944444444444448
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.168300653594772,
+            "y": 15.151515151515152,
+            "width": 15.477124183006538,
+            "height": 8.944444444444448
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.168300653594772,
+            "y": 20.109848484848484,
+            "width": 15.477124183006538,
+            "height": 8.944444444444448
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 14.397058823529413,
+            "y": 27.773989898989903,
+            "width": 5.017973856209149,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 14.62091503267974,
+            "y": 32.73232323232323,
+            "width": 4.5702614379084965,
+            "height": 3.531565656565653
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.15032679738562,
+            "y": 37.69065656565657,
+            "width": 15.511437908496733,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 12.648692810457515,
+            "y": 42.648989898989896,
+            "width": 8.514705882352944,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 11.581699346405227,
+            "y": 47.60732323232323,
+            "width": 10.648692810457518,
+            "height": 3.531565656565653
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 12.326797385620916,
+            "y": 52.56565656565656,
+            "width": 9.160130718954248,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 35.34803921568628,
+            "y": 12.898989898989896,
+            "width": 16.709150326797378,
+            "height": 3.5328282828282855
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 33.72385620915033,
+            "y": 17.85732323232323,
+            "width": 19.959150326797392,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 29.841503267973856,
+            "y": 22.81565656565657,
+            "width": 27.723856209150327,
+            "height": 3.531565656565646
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 27.17156862745098,
+            "y": 27.773989898989903,
+            "width": 33.06209150326798,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 33.60947712418301,
+            "y": 32.73232323232323,
+            "width": 20.187908496732028,
+            "height": 3.531565656565653
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 33.27287581699346,
+            "y": 37.69065656565657,
+            "width": 20.85947712418301,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 29.187908496732025,
+            "y": 42.648989898989896,
+            "width": 29.03104575163399,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 30.593137254901958,
+            "y": 47.60732323232323,
+            "width": 26.220588235294116,
+            "height": 3.531565656565653
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "This is a dynamic stamp.",
+        "text": "This is a dynamic stamp.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 11.580065359477125,
+            "y": 57.52398989898989,
+            "width": 10.653594771241828,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 32.771241830065364,
+            "y": 52.56565656565656,
+            "width": 21.864379084967318,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "This is a dynamic stamp!",
+        "text": "This is a dynamic stamp!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 32.771241830065364,
+            "y": 57.52398989898989,
+            "width": 21.864379084967318,
+            "height": 3.5315656565656597
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 32.537581699346404,
+            "y": 62.48106060606061,
+            "width": 22.33169934640523,
+            "height": 3.531565656565653
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "Stamp annotation",
+        "text": "Stamp annotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 10.217320261437909,
+            "y": 62.48106060606061,
+            "width": 13.377450980392158,
+            "height": 3.531565656565653
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "This is an Image Stamp",
+        "text": "This is an Image Stamp",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 61.212418300653596,
+            "y": 49.30934343434343,
+            "width": 28.36437908496732,
+            "height": 16.439393939393945
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "This is a Custom Text Stamp",
+        "text": "This is a Custom Text Stamp",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 61.212418300653596,
+            "y": 32.65530303030303,
+            "width": 28.36437908496732,
+            "height": 5.493686868686868
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 3,
+        "selectedText": "This is a dynamic stamp.",
+        "text": "This is a dynamic stamp.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 61.212418300653596,
+            "y": 39.02777777777778,
+            "width": 28.36437908496732,
+            "height": 9.402777777777773
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 4,
+        "selectedText": "Free Text Comment With No Border",
+        "text": "Free Text Comment With No Border",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 11.76470588235294,
+            "y": 12.75252525252525,
+            "width": 35.294117647058826,
+            "height": 7.090909090909086
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 4,
+        "selectedText": "Free Text With Border, Fill Color and 50% Opacity",
+        "text": "Free Text With Border, Fill Color and 50% Opacity",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 11.76470588235294,
+            "y": 21.314393939393934,
+            "width": 35.294117647058826,
+            "height": 9.57575757575758
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 4,
+        "selectedText": "Text With Cloud Border and 180 degree Rotation",
+        "text": "Text With Cloud Border and 180 degree Rotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 11.76470588235294,
+            "y": 33.63257575757576,
+            "width": 35.294117647058826,
+            "height": 9.575757575757573
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 4,
+        "selectedText": "Text With Dashed Border and 90 degree Rotation",
+        "text": "Text With Dashed Border and 90 degree Rotation",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 11.76470588235294,
+            "y": 45.9520202020202,
+            "width": 35.294117647058826,
+            "height": 9.575757575757573
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 5,
+        "selectedText": "You can use this Highlight Tool to HIGHLIGHT your interested area.",
+        "text": "You can use this Highlight Tool to HIGHLIGHT your interested area.",
+        "author": "Administrator",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.076797385620914,
+            "y": 16.563131313131308,
+            "width": 65.92156862745098,
+            "height": 6.337121212121219
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 5,
+        "selectedText": "You can change its shape to oval, make it non-printable, change opacity level,  and add a border.",
+        "text": "You can change its shape to oval, make it non-printable, change opacity level,  and add a border.",
+        "author": "Administrator",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.076797385620914,
+            "y": 24.59090909090909,
+            "width": 65.92156862745098,
+            "height": 6.337121212121219
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 5,
+        "selectedText": "Highlight with Round Shape",
+        "text": "Highlight with Round Shape",
+        "author": "Administrator",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 7.140522875816995,
+            "y": 32.61868686868687,
+            "width": 69.79411764705881,
+            "height": 6.337121212121205
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 5,
+        "selectedText": "Highlight with Cross-Out Shape",
+        "text": "Highlight with Cross-Out Shape",
+        "author": "Administrator",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.076797385620914,
+            "y": 40.64520202020203,
+            "width": 65.92156862745098,
+            "height": 6.337121212121212
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 5,
+        "selectedText": "Highlight with Underline Shape",
+        "text": "Highlight with Underline Shape",
+        "author": "Administrator",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.076797385620914,
+            "y": 48.6729797979798,
+            "width": 65.92156862745098,
+            "height": 6.337121212121212
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 5,
+        "selectedText": "Highlight with Squiggly Shape",
+        "text": "Highlight with Squiggly Shape",
+        "author": "Administrator",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 9.076797385620914,
+            "y": 56.70075757575758,
+            "width": 65.92156862745098,
+            "height": 6.337121212121212
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!\n\n\nThis is a yellow Note; It is open.",
+        "text": "PDFill is the most valuable PDF Editing Software!\n\n\nThis is a yellow Note; It is open.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 15.073529411764705,
+            "y": 18.181818181818183,
+            "width": 2.158496732026143,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!\n\nThis is a blue Note; It is closed. Click it to open !",
+        "text": "PDFill is the most valuable PDF Editing Software!\n\nThis is a blue Note; It is closed. Click it to open !",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 15.073529411764705,
+            "y": 25.757575757575758,
+            "width": 2.158496732026143,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Comment Shape.",
+        "text": "It is a Comment Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 26.11764705882353,
+            "y": 18.181818181818183,
+            "width": 2.158496732026145,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Key Shape.",
+        "text": "It is a Key Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 26.11764705882353,
+            "y": 25.757575757575758,
+            "width": 2.158496732026145,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Help Shape.",
+        "text": "It is a Help Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 37.16339869281045,
+            "y": 18.181818181818183,
+            "width": 2.158496732026145,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a NewParagraph Shape.",
+        "text": "It is a NewParagraph Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 37.16339869281045,
+            "y": 25.757575757575758,
+            "width": 2.158496732026145,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Paragraph Shape.",
+        "text": "It is a Paragraph Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 48.20751633986928,
+            "y": 18.181818181818183,
+            "width": 2.15849673202615,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Inset Shape.",
+        "text": "It is a Inset Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 48.20751633986928,
+            "y": 25.757575757575758,
+            "width": 2.15849673202615,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Paragraph Shape.",
+        "text": "It is a Paragraph Shape.",
+        "author": "Cross",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 59.25163398692811,
+            "y": 18.181818181818183,
+            "width": 2.1584967320261406,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 6,
+        "selectedText": "It is a Circle Shape.",
+        "text": "It is a Circle Shape.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 59.25163398692811,
+            "y": 25.757575757575758,
+            "width": 2.1584967320261406,
+            "height": 1.976010101010098
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 7,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!\n\n\nThis is a blue Popup; It is open.",
+        "text": "PDFill is the most valuable PDF Editing Software!\n\n\nThis is a blue Popup; It is open.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 28.22222222222222,
+            "y": 26.32954545454545,
+            "width": 53.176470588235304,
+            "height": 23.404040404040405
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 8,
+        "selectedText": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and PaperClip Shape.",
+        "text": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and PaperClip Shape.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 18.584967320261438,
+            "y": 15.159090909090903,
+            "width": 19.274509803921568,
+            "height": 9.708333333333346
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 8,
+        "selectedText": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and Graph Shape.",
+        "text": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and Graph Shape.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 18.584967320261438,
+            "y": 31.21338383838384,
+            "width": 19.274509803921568,
+            "height": 9.708333333333332
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 8,
+        "selectedText": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and PushPin Shape.",
+        "text": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and PushPin Shape.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 18.584967320261438,
+            "y": 47.26767676767677,
+            "width": 19.12908496732026,
+            "height": 9.707070707070708
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 8,
+        "selectedText": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and Tag Shape with 0.5 Opacity.",
+        "text": "Here is my excel file. Please click to extract it and save into your computer.\r\n\r\nThis is a Yellow and Tag Shape with 0.5 Opacity.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 18.584967320261438,
+            "y": 63.321969696969695,
+            "width": 19.274509803921568,
+            "height": 9.707070707070708
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 9,
+        "selectedText": "Screen annotation",
+        "text": "Screen annotation",
+        "author": "Unknown",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 16.96732026143791,
+            "y": 16.19570707070707,
+            "width": 36.428104575163395,
+            "height": 13.624999999999995
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 9,
+        "selectedText": "Screen annotation",
+        "text": "Screen annotation",
+        "author": "Unknown",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 16.96732026143791,
+            "y": 51.734848484848484,
+            "width": 36.428104575163395,
+            "height": 13.624999999999995
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 9,
+        "selectedText": "Screen annotation",
+        "text": "Screen annotation",
+        "author": "Unknown",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 16.96732026143791,
+            "y": 33.96590909090909,
+            "width": 36.57843137254902,
+            "height": 13.623737373737377
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 9,
+        "selectedText": "This is a Mpeg Movie. Please click it to play.",
+        "text": "This is a Mpeg Movie. Please click it to play.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 59.549019607843135,
+            "y": 57.032828282828284,
+            "width": 3.308823529411765,
+            "height": 3.0303030303030303
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 9,
+        "selectedText": "This is a MOV Movie. Please click it to play.",
+        "text": "This is a MOV Movie. Please click it to play.",
+        "author": "Clinton",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 59.549019607843135,
+            "y": 39.26262626262626,
+            "width": 3.308823529411765,
+            "height": 3.0303030303030303
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 14.869281045751634,
+            "y": 17.86868686868687,
+            "width": 34.290849673202615,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 14.705882352941178,
+            "y": 19.888888888888886,
+            "width": 34.33496732026144,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 55.217320261437905,
+            "y": 15.691919191919187,
+            "width": 0.16503267973856062,
+            "height": 7.96717171717172
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 62.70915032679738,
+            "y": 15.289141414141419,
+            "width": 16.967320261437912,
+            "height": 7.069444444444446
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 13.970588235294118,
+            "y": 31.060606060606062,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 13.970588235294118,
+            "y": 34.304292929292934,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 13.970588235294118,
+            "y": 37.5479797979798,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 13.970588235294118,
+            "y": 40.79040404040404,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 13.970588235294118,
+            "y": 44.034090909090914,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 55.88235294117647,
+            "y": 31.060606060606062,
+            "width": 25.857843137254903,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 55.88235294117647,
+            "y": 34.304292929292934,
+            "width": 26.10294117647059,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 55.88235294117647,
+            "y": 37.5479797979798,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 55.88235294117647,
+            "y": 40.79040404040404,
+            "width": 25.98039215686275,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable PDF Editing Software!",
+        "text": "PDFill is the most valuable PDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 12.867647058823529,
+            "y": 55.49242424242424,
+            "width": 32.35294117647059,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "PDFill is the most valuable \nPDF Editing Software!",
+        "text": "PDFill is the most valuable \nPDF Editing Software!",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 59.19117647058824,
+            "y": 55.49242424242424,
+            "width": 32.35294117647059,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "200 mm",
+        "text": "200 mm",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 12.132352941176471,
+            "y": 73.76893939393939,
+            "width": 32.47549019607843,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 11,
+        "selectedText": "200 mm",
+        "text": "200 mm",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 53.55392156862745,
+            "y": 73.51641414141415,
+            "width": 32.47549019607843,
+            "height": 0
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 12,
+        "selectedText": "This rectangle has red border and can be printed.",
+        "text": "This rectangle has red border and can be printed.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 17.465686274509803,
+            "y": 17.609848484848488,
+            "width": 31.27124183006536,
+            "height": 11.310606060606052
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 12,
+        "selectedText": "This rectangle has blue border and CAN NOT be printed.\n\nThe fill color is Red.",
+        "text": "This rectangle has blue border and CAN NOT be printed.\n\nThe fill color is Red.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 17.465686274509803,
+            "y": 34.833333333333336,
+            "width": 31.77124183006536,
+            "height": 11.568181818181818
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 12,
+        "selectedText": "This Circle has red border and can be printed.",
+        "text": "This Circle has red border and can be printed.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 51.148692810457504,
+            "y": 17.609848484848488,
+            "width": 31.271241830065367,
+            "height": 11.246212121212114
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 12,
+        "selectedText": "This Circle has blue border and CAN NOT be printed.\n\nThe fill color is Red.\n\nThe opacity is 50%",
+        "text": "This Circle has blue border and CAN NOT be printed.\n\nThe fill color is Red.\n\nThe opacity is 50%",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 51.148692810457504,
+            "y": 34.833333333333336,
+            "width": 31.769607843137255,
+            "height": 11.568181818181818
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 13,
+        "selectedText": "This curve  CAN NOT be printed.\nThe color is Red.\nThe style is Dashed.",
+        "text": "This curve  CAN NOT be printed.\nThe color is Red.\nThe style is Dashed.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 47.942810457516345,
+            "y": 42.10227272727273,
+            "width": 20.584967320261434,
+            "height": 7.973484848484853
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 13,
+        "selectedText": "This curve  can be printed.\nThe color is Blue.\nThe style is Solid.",
+        "text": "This curve  can be printed.\nThe color is Blue.\nThe style is Solid.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 17.795751633986928,
+            "y": 42.10227272727273,
+            "width": 20.584967320261434,
+            "height": 7.973484848484853
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 13,
+        "selectedText": "This is a PolyLine with Arrow.",
+        "text": "This is a PolyLine with Arrow.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 17.795751633986928,
+            "y": 13.460858585858587,
+            "width": 20.584967320261434,
+            "height": 7.9722222222222205
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 13,
+        "selectedText": "This is Cloud Comment.",
+        "text": "This is Cloud Comment.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 24.44117647058824,
+            "y": 28.949494949494948,
+            "width": 7.295751633986924,
+            "height": 5.63762626262626
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 13,
+        "selectedText": "This is Cloud Comment with Filling Color.",
+        "text": "This is Cloud Comment with Filling Color.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 53.20588235294118,
+            "y": 27.781565656565654,
+            "width": 10.058823529411764,
+            "height": 7.578282828282832
+          }
+        ]
+      },
+      {
+        "source": "native",
+        "sourceType": "pdf",
+        "pageNumber": 13,
+        "selectedText": "This is a filled Polygon.",
+        "text": "This is a filled Polygon.",
+        "author": "PDFill",
+        "color": "yellow",
+        "rects": [
+          {
+            "x": 53.328431372549026,
+            "y": 13.460858585858587,
+            "width": 9.813725490196079,
+            "height": 7.210858585858587
+          }
+        ]
+      }
+    ],
+    "stats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  }
+}

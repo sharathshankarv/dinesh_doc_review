@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { Send } from 'lucide-react';
 
 function formatTime(dateString) {
   const date = new Date(dateString);
@@ -21,11 +20,15 @@ function formatTime(dateString) {
 export default function CommentThread({
   comments,
   onAddComment,
+  onUpdateComment,
   username,
   userColor,
 }) {
   const [text, setText] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState('');
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const handleSubmit = async () => {
     if (!text.trim() || submitting) return;
@@ -42,6 +45,24 @@ export default function CommentThread({
     }
   };
 
+  const startEdit = (comment) => {
+    setEditingId(comment.id);
+    setEditText(comment.text || '');
+  };
+
+  const cancelEdit = () => {
+    setEditingId(null);
+    setEditText('');
+  };
+
+  const submitEdit = async () => {
+    if (!editingId || !editText.trim() || savingEdit || !onUpdateComment) return;
+    setSavingEdit(true);
+    await onUpdateComment({ id: editingId, text: editText.trim() });
+    setSavingEdit(false);
+    cancelEdit();
+  };
+
   return (
     <div className="comment-thread">
       {comments.map((comment) => (
@@ -56,7 +77,42 @@ export default function CommentThread({
             <span className="comment-author-name">{comment.author}</span>
             <span className="comment-timestamp">{formatTime(comment.createdAt)}</span>
           </div>
-          <p className="comment-text">{comment.text}</p>
+          {editingId === comment.id ? (
+            <div className="comment-edit-wrap">
+              <textarea
+                className="comment-input comment-edit-input"
+                value={editText}
+                onChange={(e) => setEditText(e.target.value)}
+                rows={2}
+              />
+              <div className="comment-edit-actions">
+                <button className="comment-inline-btn" onClick={cancelEdit} type="button">
+                  Cancel
+                </button>
+                <button
+                  className="comment-inline-btn comment-inline-btn-primary"
+                  onClick={submitEdit}
+                  disabled={!editText.trim() || savingEdit}
+                  type="button"
+                >
+                  {savingEdit ? 'Saving...' : 'Save'}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <p className="comment-text">{comment.text}</p>
+              {onUpdateComment && comment.author === username && (
+                <button
+                  className="comment-inline-btn"
+                  onClick={() => startEdit(comment)}
+                  type="button"
+                >
+                  Edit
+                </button>
+              )}
+            </>
+          )}
         </div>
       ))}
 
@@ -76,11 +132,11 @@ export default function CommentThread({
           rows={1}
         />
         <button
-          className="comment-submit-btn"
+          className="comment-submit-btn comment-submit-btn-text"
           onClick={handleSubmit}
           disabled={!text.trim() || submitting}
         >
-          <Send size={14} />
+          {submitting ? 'Sending...' : 'Reply'}
         </button>
       </div>
     </div>

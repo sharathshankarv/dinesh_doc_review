@@ -543,6 +543,22 @@ input, textarea {
   background: var(--accent-primary-glow);
 }
 
+.hamburger-icon {
+  width: 16px;
+  height: 12px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
 /* ========== PDF Viewer ========== */
 .pdf-viewer-container {
   flex: 1;
@@ -902,7 +918,7 @@ input, textarea {
   background: var(--bg-tertiary);
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-md);
-  color: var(--text-primary);
+  color: #e5e7eb;
   font-size: 0.85rem;
   resize: none;
   min-height: 40px;
@@ -943,11 +959,19 @@ input, textarea {
   transform: none;
 }
 
+.comment-submit-btn-text {
+  width: auto;
+  min-width: 64px;
+  padding: 0 12px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
 /* ========== Comment Popover ========== */
 .comment-popover {
   position: fixed;
   z-index: 250;
-  width: 340px;
+  width: min(460px, calc(100vw - 24px));
   background: rgba(17, 24, 39, 0.97);
   backdrop-filter: blur(20px);
   border: 1px solid var(--border-primary);
@@ -977,8 +1001,9 @@ input, textarea {
 }
 
 .popover-header h4 {
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 600;
+  color: #e5e7eb;
 }
 
 .popover-close {
@@ -1001,8 +1026,8 @@ input, textarea {
 .popover-selected-text {
   padding: 12px 16px;
   background: var(--bg-glass);
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+  font-size: 0.9rem;
+  color: #d1d5db;
   font-style: italic;
   border-bottom: 1px solid var(--border-primary);
   max-height: 80px;
@@ -1012,10 +1037,40 @@ input, textarea {
 
 .popover-body {
   padding: 16px;
+  color: #e5e7eb;
 }
 
 .popover-body .comment-input-wrapper {
   padding-top: 0;
+}
+
+.comment-edit-wrap {
+  padding-left: 32px;
+}
+
+.comment-edit-input {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.comment-edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comment-inline-btn {
+  margin-left: 32px;
+  margin-top: 6px;
+  background: transparent;
+  color: #93c5fd;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0;
+}
+
+.comment-inline-btn-primary {
+  color: #e2e8f0;
 }
 
 /* ========== Username Modal ========== */

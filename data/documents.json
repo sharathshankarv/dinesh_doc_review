@@ -875,5 +875,133 @@
     "sourceType": "pdf",
     "originalExtension": ".pdf",
     "uploadedAt": "2026-04-29T09:30:29.335Z"
+  },
+  {
+    "id": "d7aaf6e8-f01c-41e7-a060-9a452da81216",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "d7aaf6e8-f01c-41e7-a060-9a452da81216.pdf",
+    "size": 233752,
+    "url": "/api/uploads/d7aaf6e8-f01c-41e7-a060-9a452da81216.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T07:11:42.344Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 1,
+      "chunkCount": 0,
+      "annotationCount": 0
+    }
+  },
+  {
+    "id": "3c76886e-1a1d-4bba-8ec1-c74366961308",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "3c76886e-1a1d-4bba-8ec1-c74366961308.pdf",
+    "size": 233752,
+    "url": "/api/uploads/3c76886e-1a1d-4bba-8ec1-c74366961308.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T07:17:22.205Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "6c7f1048-0413-4c76-b179-372d0e4bc169",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "6c7f1048-0413-4c76-b179-372d0e4bc169.pdf",
+    "size": 233752,
+    "url": "/api/uploads/6c7f1048-0413-4c76-b179-372d0e4bc169.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T07:34:00.249Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "8c2525c4-4537-482a-aa1c-d77696064e7a",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "8c2525c4-4537-482a-aa1c-d77696064e7a.pdf",
+    "size": 233752,
+    "url": "/api/uploads/8c2525c4-4537-482a-aa1c-d77696064e7a.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T07:39:51.139Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "9b6bd42c-99c9-46d6-b58f-6b258efad8a6",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "9b6bd42c-99c9-46d6-b58f-6b258efad8a6.pdf",
+    "size": 233752,
+    "url": "/api/uploads/9b6bd42c-99c9-46d6-b58f-6b258efad8a6.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T08:12:43.030Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "8d01bf68-26cd-4efb-8913-c4a45b52d63d",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "8d01bf68-26cd-4efb-8913-c4a45b52d63d.pdf",
+    "size": 233752,
+    "url": "/api/uploads/8d01bf68-26cd-4efb-8913-c4a45b52d63d.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T08:36:27.580Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "1f30c537-56a0-4efd-af32-aa8ca7e202bd",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "1f30c537-56a0-4efd-af32-aa8ca7e202bd.pdf",
+    "size": 233752,
+    "url": "/api/uploads/1f30c537-56a0-4efd-af32-aa8ca7e202bd.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T08:44:30.514Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "329a9769-1927-4912-a51b-e40121fffbc6",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "329a9769-1927-4912-a51b-e40121fffbc6.pdf",
+    "size": 233752,
+    "url": "/api/uploads/329a9769-1927-4912-a51b-e40121fffbc6.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T08:52:46.738Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
   }
 ]

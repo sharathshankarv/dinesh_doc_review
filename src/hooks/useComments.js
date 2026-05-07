@@ -61,6 +61,24 @@ export function useComments(documentId) {
     [documentId]
   );
 
+  const updateComment = useCallback(async ({ id, text }) => {
+    try {
+      const res = await fetch('/api/comments', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, text }),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        setComments((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+        return updated;
+      }
+    } catch (err) {
+      console.error('Failed to update comment:', err);
+    }
+    return null;
+  }, []);
+
   const getCommentsForAnnotation = useCallback(
     (annotationId) => {
       return comments
@@ -81,6 +99,7 @@ export function useComments(documentId) {
     comments,
     loading,
     addComment,
+    updateComment,
     getCommentsForAnnotation,
     getCommentCount,
     refetch: fetchComments,

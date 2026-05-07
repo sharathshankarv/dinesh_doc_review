@@ -30,6 +30,7 @@ export default function CommentSidebar({
   getCommentsForAnnotation,
   getCommentCount,
   onAddComment,
+  onUpdateComment,
   username,
   userColor,
   documentKind = 'pdf',
@@ -134,6 +135,7 @@ export default function CommentSidebar({
                         authorColor: userColor,
                       })
                     }
+                    onUpdateComment={onUpdateComment}
                     username={username}
                     userColor={userColor}
                   />

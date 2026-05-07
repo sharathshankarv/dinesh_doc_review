@@ -1,25 +1,9 @@
 import { NextResponse } from 'next/server';
-import { readFile, writeFile, mkdir } from 'fs/promises';
-import path from 'path';
-import { getDataDir } from '@/lib/fileStorage';
+import { dataFile, readJson, writeJson } from '@/lib/jsonStore';
 
-const DATA_DIR = getDataDir();
-const DOCUMENTS_FILE = path.join(DATA_DIR, 'documents.json');
-
-async function getDocuments() {
-  try {
-    await mkdir(DATA_DIR, { recursive: true });
-    const data = await readFile(DOCUMENTS_FILE, 'utf-8');
-    return JSON.parse(data);
-  } catch {
-    return [];
-  }
-}
-
-async function saveDocuments(docs) {
-  await mkdir(DATA_DIR, { recursive: true });
-  await writeFile(DOCUMENTS_FILE, JSON.stringify(docs, null, 2));
-}
+const DOCUMENTS_FILE = dataFile('documents.json');
+const ANNOTATIONS_FILE = dataFile('annotations.json');
+const INDEX_FILE = dataFile('document_indexes.json');
 
 export async function PATCH(request, context) {
   try {
@@ -31,7 +15,7 @@ export async function PATCH(request, context) {
       return NextResponse.json({ error: 'viewMode must be "pdf" or "docx"' }, { status: 400 });
     }
 
-    const docs = await getDocuments();
+    const docs = await readJson(DOCUMENTS_FILE, []);
     const idx = docs.findIndex((d) => d.id === id);
     if (idx === -1) {
       return NextResponse.json({ error: 'Document not found' }, { status: 404 });
@@ -43,11 +27,37 @@ export async function PATCH(request, context) {
     }
 
     docs[idx] = { ...doc, viewMode };
-    await saveDocuments(docs);
+    await writeJson(DOCUMENTS_FILE, docs);
 
     return NextResponse.json(docs[idx]);
   } catch (error) {
     console.error('PATCH document error:', error);
     return NextResponse.json({ error: 'Failed to update document' }, { status: 500 });
+  }
+}
+
+export async function GET(_request, context) {
+  try {
+    const { id } = await context.params;
+    const [docs, annotations, indexStore] = await Promise.all([
+      readJson(DOCUMENTS_FILE, []),
+      readJson(ANNOTATIONS_FILE, []),
+      readJson(INDEX_FILE, {}),
+    ]);
+
+    const doc = docs.find((d) => d.id === id);
+    if (!doc) return NextResponse.json({ error: 'Document not found' }, { status: 404 });
+
+    const processed = indexStore[doc.contentHash] || { sections: [], chunks: [] };
+    const docAnnotations = annotations.filter((a) => a.documentId === id);
+    return NextResponse.json({
+      metadata: doc,
+      sections: processed.sections || [],
+      chunks: processed.chunks || [],
+      annotations: docAnnotations,
+    });
+  } catch (error) {
+    console.error('GET document error:', error);
+    return NextResponse.json({ error: 'Failed to fetch document' }, { status: 500 });
   }
 }

@@ -77,3 +77,30 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Failed to create comment' }, { status: 500 });
   }
 }
+
+export async function PATCH(request) {
+  try {
+    const body = await request.json();
+    const { id, text } = body;
+    if (!id || !text?.trim()) {
+      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    }
+
+    const comments = await getComments();
+    const index = comments.findIndex((c) => c.id === id);
+    if (index === -1) {
+      return NextResponse.json({ error: 'Comment not found' }, { status: 404 });
+    }
+
+    comments[index] = {
+      ...comments[index],
+      text: text.trim(),
+      updatedAt: new Date().toISOString(),
+    };
+    await saveComments(comments);
+    return NextResponse.json(comments[index]);
+  } catch (error) {
+    console.error('Error updating comment:', error);
+    return NextResponse.json({ error: 'Failed to update comment' }, { status: 500 });
+  }
+}
