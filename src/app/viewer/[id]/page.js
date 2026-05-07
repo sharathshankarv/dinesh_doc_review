@@ -754,6 +754,22 @@ export default function ViewerPage({ params }) {
               </div>
             )}
             <button
+              className="toolbar-action-btn toolbar-action-btn--secondary"
+              onClick={handleAddCommentClick}
+              disabled={!selection || isPptxExactMode}
+              title={
+                isPptxExactMode
+                  ? 'Commenting is unavailable in Exact PPT mode'
+                  : selection
+                    ? 'Add comment for selected text'
+                    : 'Select text in the document to add a comment'
+              }
+              id="toolbar-add-comment-btn"
+            >
+              <MessageCirclePlus size={16} />
+              Add Comment
+            </button>
+            <button
               className={`toggle-sidebar-btn ${sidebarOpen ? 'active' : ''}`}
               onClick={() => setSidebarOpen(!sidebarOpen)}
               title="Toggle Comments"

@@ -1003,5 +1003,53 @@
       "chunkCount": 0,
       "annotationCount": 92
     }
+  },
+  {
+    "id": "e5558dfe-744e-4273-b1f6-3349c7947931",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "e5558dfe-744e-4273-b1f6-3349c7947931.pdf",
+    "size": 233752,
+    "url": "/api/uploads/e5558dfe-744e-4273-b1f6-3349c7947931.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T14:33:46.573Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "dfeba4b2-b0c1-4256-b008-2fbb879c1d5e",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "dfeba4b2-b0c1-4256-b008-2fbb879c1d5e.pdf",
+    "size": 233752,
+    "url": "/api/uploads/dfeba4b2-b0c1-4256-b008-2fbb879c1d5e.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T14:37:37.024Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
+  },
+  {
+    "id": "173e1f30-5627-46f8-b302-c2d3316f6479",
+    "name": "pdf_commenting_new.pdf",
+    "filename": "173e1f30-5627-46f8-b302-c2d3316f6479.pdf",
+    "size": 233752,
+    "url": "/api/uploads/173e1f30-5627-46f8-b302-c2d3316f6479.pdf",
+    "sourceType": "pdf",
+    "originalExtension": ".pdf",
+    "uploadedAt": "2026-05-07T14:41:30.942Z",
+    "contentHash": "048d039aeff77a1ed01ba54a89cebf0837cf589ca9ff77337b29fd0697d36185",
+    "extractionStats": {
+      "sectionCount": 0,
+      "chunkCount": 0,
+      "annotationCount": 92
+    }
   }
 ]
