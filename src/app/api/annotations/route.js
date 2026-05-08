@@ -69,6 +69,16 @@ export async function PATCH(request) {
       ...patch,
       updatedAt: new Date().toISOString(),
     };
+    console.log('[annotations.patch] Updated annotation', {
+      id,
+      documentId: annotations[index].documentId,
+      pageNumber: annotations[index].pageNumber,
+      selectedTextPreview: String(annotations[index].selectedText || '').slice(0, 140),
+      textPreview: String(annotations[index].text || '').slice(0, 140),
+      source: annotations[index].source,
+      sourceType: annotations[index].sourceType,
+      nativeRef: annotations[index].nativeRef || null,
+    });
     await writeJson(ANNOTATIONS_FILE, annotations);
     return NextResponse.json(annotations[index]);
   } catch (error) {

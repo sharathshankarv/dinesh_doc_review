@@ -63,6 +63,24 @@ export function useAnnotations(documentId) {
     }
   }, []);
 
+  const updateAnnotation = useCallback(async ({ id, ...patch }) => {
+    try {
+      const res = await fetch('/api/annotations', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, ...patch }),
+      });
+      if (res.ok) {
+        const updated = await res.json();
+        setAnnotations((prev) => prev.map((a) => (a.id === updated.id ? updated : a)));
+        return updated;
+      }
+    } catch (err) {
+      console.error('Failed to update annotation:', err);
+    }
+    return null;
+  }, []);
+
   const getAnnotationsForPage = useCallback(
     (pageNumber) => {
       return annotations.filter((a) => a.pageNumber === pageNumber);
@@ -74,6 +92,7 @@ export function useAnnotations(documentId) {
     annotations,
     loading,
     addAnnotation,
+    updateAnnotation,
     removeAnnotation,
     getAnnotationsForPage,
     refetch: fetchAnnotations,

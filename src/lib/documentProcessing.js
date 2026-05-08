@@ -39,7 +39,7 @@ const STOP_WORDS = new Set([
   'can',
   'will',
 ]);
-export const PROCESSING_VERSION = 2;
+export const PROCESSING_VERSION = 3;
 
 function asArray(value) {
   if (!value) return [];
@@ -98,6 +98,7 @@ async function extractPdf(buffer) {
 
   const doc = await PDFDocument.load(buffer);
   const pages = doc.getPages();
+  const docAuthor = String(doc.getAuthor?.() || '').trim();
   const annotations = [];
   const ignoredSubtypes = new Set(['Link', 'Widget']);
 
@@ -107,6 +108,22 @@ async function extractPdf(buffer) {
     if (value instanceof PDFName) return value.asString();
     if (value instanceof PDFNumber) return String(value.asNumber());
     return String(value);
+  };
+
+  const readAuthorFromPopupOrParent = (dict) => {
+    const popup = dict.lookup(PDFName.of('Popup'));
+    if (popup instanceof PDFDict) {
+      const popupTitle = decodeValue(popup.lookup(PDFName.of('T')) || '').trim();
+      if (popupTitle) return popupTitle;
+    }
+
+    const parent = dict.lookup(PDFName.of('Parent'));
+    if (parent instanceof PDFDict) {
+      const parentTitle = decodeValue(parent.lookup(PDFName.of('T')) || '').trim();
+      if (parentTitle) return parentTitle;
+    }
+
+    return '';
   };
 
   for (let i = 0; i < pages.length; i += 1) {
@@ -126,6 +143,8 @@ async function extractPdf(buffer) {
 
       const contents = decodeValue(dict.lookup(PDFName.of('Contents')) || '').trim();
       const title = decodeValue(dict.lookup(PDFName.of('T')) || '').trim();
+      const resolvedAuthor =
+        title || readAuthorFromPopupOrParent(dict) || docAuthor || 'Unknown';
       const rectObj = dict.lookup(PDFName.of('Rect'));
 
       let rects = [];
@@ -157,12 +176,27 @@ async function extractPdf(buffer) {
         pageNumber: i + 1,
         selectedText: message,
         text: message,
-        author: title || 'Unknown',
+        author: resolvedAuthor,
         color: 'yellow',
         rects,
+        nativeRef: String(ref),
+      });
+
+      console.log('[extractPdf] Native annotation metadata', {
+        pageNumber: i + 1,
+        subtype,
+        author: resolvedAuthor,
+        textPreview: message.slice(0, 140),
+        rectCount: rects.length,
       });
     }
   }
+
+  console.log('[extractPdf] Summary', {
+    pageCount: pages.length,
+    nativeAnnotationCount: annotations.length,
+    documentAuthorFallback: docAuthor || null,
+  });
 
   return {
     processingVersion: PROCESSING_VERSION,
@@ -213,6 +247,15 @@ async function extractDocx(buffer) {
       });
     });
   }
+
+  console.log('[extractDocx] Summary', {
+    sectionCount: sections.length,
+    nativeAnnotationCount: annotations.length,
+    sample: annotations.slice(0, 5).map((a) => ({
+      author: a.author,
+      textPreview: String(a.text || '').slice(0, 120),
+    })),
+  });
 
   return { sections, annotations };
 }
@@ -276,6 +319,16 @@ async function extractPptx(buffer) {
       });
     });
   }
+
+  console.log('[extractPptx] Summary', {
+    sectionCount: sections.length,
+    nativeAnnotationCount: annotations.length,
+    sample: annotations.slice(0, 5).map((a) => ({
+      author: a.author,
+      slideNumber: a.slideNumber,
+      textPreview: String(a.text || '').slice(0, 120),
+    })),
+  });
 
   return { sections, annotations };
 }

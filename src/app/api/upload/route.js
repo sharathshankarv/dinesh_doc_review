@@ -121,6 +121,24 @@ export async function POST(request) {
       extraction = await extractAndChunkDocument({ extension, buffer });
       indexStore[contentHash] = extraction;
       await writeJson(INDEX_FILE, indexStore);
+      console.log('[upload] Extraction computed', {
+        documentId: id,
+        extension,
+        contentHash,
+        stats: extraction.stats || null,
+        processingVersion: extraction.processingVersion || null,
+      });
+    } else {
+      console.log('[upload] Reusing cached extraction', {
+        documentId: id,
+        extension,
+        contentHash,
+        stats: extraction?.stats || null,
+        processingVersion: extraction?.processingVersion || null,
+        nativeAnnotationCount: Array.isArray(extraction?.extractedAnnotations)
+          ? extraction.extractedAnnotations.length
+          : 0,
+      });
     }
 
     const pdfFilename = `${id}.pdf`;
@@ -170,10 +188,32 @@ export async function POST(request) {
     const annotations = await readJson(ANNOTATIONS_FILE, []);
     const nativeAnnotations = buildNativeAnnotationRecords(id, extraction.extractedAnnotations || []);
     if (nativeAnnotations.length > 0) {
+      console.log('[upload] Native annotations extracted', {
+        documentId: id,
+        count: nativeAnnotations.length,
+        sample: nativeAnnotations.slice(0, 5).map((a) => ({
+          id: a.id,
+          pageNumber: a.pageNumber,
+          author: a.author,
+          sourceType: a.sourceType,
+          selectedTextPreview: String(a.selectedText || '').slice(0, 120),
+        })),
+      });
+
       await writeJson(ANNOTATIONS_FILE, [...annotations, ...nativeAnnotations]);
       const comments = await readJson(COMMENTS_FILE, []);
       const nativeComments = buildNativeCommentRecords(id, nativeAnnotations);
       if (nativeComments.length > 0) {
+        console.log('[upload] Native comments synthesized from document metadata', {
+          documentId: id,
+          count: nativeComments.length,
+          sample: nativeComments.slice(0, 5).map((c) => ({
+            id: c.id,
+            annotationId: c.annotationId,
+            author: c.author,
+            textPreview: String(c.text || '').slice(0, 120),
+          })),
+        });
         await writeJson(COMMENTS_FILE, [...comments, ...nativeComments]);
       }
     }

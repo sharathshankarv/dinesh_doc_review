@@ -31,6 +31,7 @@ export default function CommentSidebar({
   getCommentCount,
   onAddComment,
   onUpdateComment,
+  onUpdateAnnotation,
   username,
   userColor,
   documentKind = 'pdf',
@@ -116,6 +117,19 @@ export default function CommentSidebar({
                         </>
                       )}
                     </div>
+                    {onUpdateAnnotation && (
+                      <button
+                        className="comment-inline-btn"
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onUpdateAnnotation(annotation);
+                        }}
+                        style={{ marginLeft: 0, marginTop: 4 }}
+                      >
+                        Edit Annotation
+                      </button>
+                    )}
                   </div>
                   <div className="annotation-comment-count">
                     <MessageSquare size={14} />

@@ -97,6 +97,14 @@ export async function PATCH(request) {
       text: text.trim(),
       updatedAt: new Date().toISOString(),
     };
+    console.log('[comments.patch] Updated comment', {
+      id: comments[index].id,
+      annotationId: comments[index].annotationId,
+      documentId: comments[index].documentId,
+      author: comments[index].author,
+      textPreview: String(comments[index].text || '').slice(0, 160),
+      source: comments[index].source || 'system',
+    });
     await saveComments(comments);
     return NextResponse.json(comments[index]);
   } catch (error) {

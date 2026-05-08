@@ -78,7 +78,7 @@ export default function ViewerPage({ params }) {
   const [pptxExactViewError, setPptxExactViewError] = useState('');
   const docxViewerRef = useRef(null);
 
-  const { annotations, addAnnotation, getAnnotationsForPage } = useAnnotations(documentId);
+  const { annotations, addAnnotation, updateAnnotation, getAnnotationsForPage } = useAnnotations(documentId);
   const { addComment, updateComment, getCommentsForAnnotation, getCommentCount } = useComments(documentId);
   const { selection, tooltipPosition, handleMouseUp, clearSelection } = useTextSelection();
 
@@ -252,6 +252,29 @@ export default function ViewerPage({ params }) {
     setActiveAnnotationId(annotation.id);
     setSidebarOpen(true);
   }, []);
+
+  const handleEditAnnotation = useCallback(
+    async (annotation) => {
+      const current = String(annotation.selectedText || annotation.text || '');
+      const next = window.prompt('Edit annotation text', current);
+      if (next == null) return;
+      const updatedText = next.trim();
+      if (!updatedText || updatedText === current) return;
+      const updatedAnnotation = await updateAnnotation({
+        id: annotation.id,
+        selectedText: updatedText,
+        text: updatedText,
+      });
+      if (updatedAnnotation) {
+        const thread = getCommentsForAnnotation(annotation.id);
+        if (Array.isArray(thread) && thread.length > 0) {
+          const root = thread[0];
+          await updateComment({ id: root.id, text: updatedText });
+        }
+      }
+    },
+    [getCommentsForAnnotation, updateAnnotation, updateComment]
+  );
 
   const handleExportAppendixPdf = useCallback(async () => {
     if (
@@ -881,6 +904,7 @@ export default function ViewerPage({ params }) {
           getCommentCount={getCommentCount}
           onAddComment={addComment}
           onUpdateComment={updateComment}
+          onUpdateAnnotation={handleEditAnnotation}
           username={username}
           userColor={userColor}
           documentKind={isDocxMode ? 'docx' : isPptxMode ? 'pptx' : 'pdf'}

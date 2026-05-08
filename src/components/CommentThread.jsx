@@ -102,7 +102,7 @@ export default function CommentThread({
           ) : (
             <>
               <p className="comment-text">{comment.text}</p>
-              {onUpdateComment && comment.author === username && (
+              {onUpdateComment && (
                 <button
                   className="comment-inline-btn"
                   onClick={() => startEdit(comment)}
